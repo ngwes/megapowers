@@ -1,0 +1,99 @@
+---
+name: finishing-a-development-branch
+description: Use when an implementation is complete and its tests pass, to decide with the developer how to publish the branch as part of a stack of PRs
+---
+
+# Finishing a Development Branch
+
+Each branch is one PR in a stack managed by `gh stack`. Your human partner
+decides if and when it is published.
+
+## 1. Verify the tests
+
+Run the project's full test suite. If it fails, report the failures and
+stop. Skip this for a branch that contains only the design document.
+
+## 2. Record the architectural decisions
+
+List the decisions this PR puts into effect, from the design, the plan and the
+work. One qualifies for an ADR when all three are true: there was a real
+alternative; it constrains future work or is expensive to undo; someone reading
+the code in a year would ask why. A change to a contract read by other services
+(API, event, message) where another way was considered always qualifies, however
+few lines it takes. So, typically, does a new dependency or storage.
+
+A PR with only the design document records just the decisions no later PR of the
+stack will put into effect; usually none.
+
+If any qualifies, open [adr.md](adr.md) for the format, write the ADR and commit
+it on this branch by path, with a message in English and no attribution trailer.
+If none does, write no file.
+
+## 3. Check for uncommitted files
+
+Run `git status --porcelain -uall`. If it lists files, show them and ask what
+to do. A file never committed exists nowhere else: don't delete, stash or
+restore it without an explicit answer about that file. The plan is not among
+them: it stays in `.megapowers/`, ignored by git, and is never committed.
+
+## 4. Ask how to proceed
+
+Write a short summary: branch and base branch, test result, decisions taken,
+findings left unfixed, problems noticed outside the task. One line each, and
+skip what is empty. Always say which decisions are in the ADR, or that there is
+none and why: your human partner can add or remove some before publishing. Then ask with the harness's question tool (`AskUserQuestion`,
+`ask_user`) if there is one, otherwise at the end of the message.
+Make it a real tool call. Never write the tool's name or its JSON in the
+message: your human partner would see text, not a question.
+Check first that I can publish: `gh stack --version`, `gh auth status` and `git remote -v`. If
+one is missing, say which in the summary, leave out option 2, and still ask:
+
+1. **You publish it** with `gh stack submit`; I leave the branch here
+2. **I publish it now** with `gh stack submit`
+3. **Keep it local** for now
+
+The base branch is the one named in the plan; for the design branch it is the
+repo's default branch. If it isn't clear, ask.
+
+Wait for the answer. Never push, open a PR or merge without it.
+
+## 5. Publish, only for option 2
+
+- `gh stack view` shows whether the branch is already in the stack. If it
+  isn't, show your human partner the `gh stack` command you would use to add
+  it, and run it once they agree. A new stack from existing branches, bottom
+  first: `gh stack init <design-branch> <this-branch>`. A branch on top of an
+  existing stack: check out the topmost branch, then
+  `gh stack add <this-branch>`. If the stack exists on GitHub but not here,
+  `gh stack checkout <stack-number>` first.
+- `gh stack submit --auto` pushes the stack's branches and creates or updates
+  their PRs. It touches every branch in the stack, not only this one: say so
+  first. New PRs are created as drafts. When your human partner wants one ready
+  for review, use `gh pr ready <number>`; `--open` would do it for every PR in
+  the stack.
+- If `gh stack` is not available, say so and stop. Don't replace it with
+  another command on your own.
+- `--auto` only generates titles. Write title and description afterwards with
+  `gh pr edit <number> --title ... --body-file ...`, only on PRs created now.
+- Title and description are in English, with no attribution line at the end
+  ("Generated with ..." and similar), even if your default is to add one. The description links the design
+  document and the ADR, if there is one, and lists the other decisions your human partner made during the work: the
+  plan and the notes are not in the repo, so this is where they remain. Don't
+  link the plan. Links in a PR description must be full URLs, relative ones don't
+  open: `https://github.com/<owner>/<repo>/blob/<commit>/<path>`, with the last
+  pushed commit of this branch, so they still work after the merge. If any findings were left unfixed, list them for your human partner and
+  let them choose what to report.
+
+If the branch is out of line with the ones below, `gh stack rebase` followed
+by `gh stack push` realigns it. It rewrites the branches with a force push:
+ask first.
+
+## Merging
+
+The whole stack is merged together, once every PR in it is approved. Don't
+propose merging one PR earlier, not even the design. Your human partner merges.
+
+## Discarding work
+
+Only on an explicit request. Show the branch, its commits and its worktree,
+and wait for your human partner to type `discard` before deleting anything.

@@ -1,0 +1,14 @@
+{
+  "name": "megapowers",
+  "owner": {
+    "name": "ngwes"
+  },
+  "description": "Development process for coding agents",
+  "plugins": [
+    {
+      "name": "megapowers",
+      "source": "./plugin",
+      "description": "Design, plan, execution and review. The developer always decides."
+    }
+  ]
+}

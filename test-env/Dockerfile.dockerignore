@@ -1,0 +1,6 @@
+*
+!plugin
+!test-env/sample-repo
+!test-env/create-sample-repo.sh
+**/bin
+**/obj
