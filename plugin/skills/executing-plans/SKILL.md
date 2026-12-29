@@ -194,8 +194,9 @@ read its output, and compare. Three outcomes:
 
 **Before every commit, check the diff against the task.** Read `git diff` line
 by line. Each changed line must be there because the task fails without it.
-Undo the rest, even when it is an improvement in the same method, and list it
-at the end instead.
+Undo the rest of what you wrote, even when it is an improvement in the same
+method, and list it at the end instead. Changes you didn't make are not yours to
+undo or commit: ask.
 
 Never bypass the repo's git hooks (`--no-verify`, `core.hooksPath`). If a hook
 fails, fix the cause or ask.

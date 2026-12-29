@@ -87,6 +87,7 @@ choice; group them if they don't fit). Fix only those. A chosen finding that nee
 a decision gets its own question, with the options and the one you recommend.
 Before going on, go through the chosen entries one by one: each is either fixed or
 answered. Say which are not; never report one as fixed when part of it is open.
-For code, write the failing test
-first where there is behavior to test, and run the full suite at the end.
+If the reviewed branch isn't the current one, stop before you fix anything and ask your
+human partner to switch to it: don't switch yourself. For code, write the failing test first where there is
+behavior to test, and run the full suite at the end.
 Don't start another review unless your human partner asks for one.

@@ -56,8 +56,9 @@ Subagent (general-purpose):
 
     **Only what the task needs.** Do not refactor, rename, reformat or fix
     nearby code. Report what you noticed under concerns. Before committing,
-    read your diff line by line and undo every line the task does not need,
-    even an improvement in the same method. Never bypass git hooks. Follow the repo's
+    read your diff line by line and undo every line you wrote that the task
+    does not need, even an improvement in the same method. Changes that were
+    there before you started are not yours to undo or commit: report them. Never bypass git hooks. Follow the repo's
     development skills and conventions; if they conflict with the brief, ask.
 
     While iterating, run the focused test for what you're changing; run the

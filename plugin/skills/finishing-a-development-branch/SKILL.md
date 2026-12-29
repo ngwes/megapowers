@@ -83,6 +83,10 @@ design branch too, if it was kept local. Each of them needs its own title and
 description. Look in `.megapowers/pr` for the ones already written and write the
 missing ones.
 
+If the PR of this branch already exists, keep its title. Start from its current
+description (`gh pr view <branch> --json body`), add only the new decisions, and show
+your human partner what you added.
+
 Save each description, without the title, in
 `.megapowers/pr/<branch name, with / written as ->.md`. The folder is ignored by
 git, like the plans: if `.megapowers/.gitignore` is missing, create it with the
@@ -113,14 +117,15 @@ gh pr edit <branch> --title "<title>" --body-file <path of the description>
   the stack.
 - If `gh stack` is not available, say so and stop. Don't replace it with
   another command on your own.
-- `--auto` only generates titles. Put in the title and the description of step 5
-  afterwards with `gh pr edit <branch> --title ... --body-file ...`, only on PRs
-  created now.
+- `--auto` only generates titles. Afterwards put in the title and the description of
+  step 5 with `gh pr edit <branch> --title ... --body-file ...`. On a PR that already
+  existed, only the description of this branch, without `--title`.
 
-If the branch is out of line with the ones below, `gh stack rebase --no-trunk`
-followed by `gh stack push` realigns it. It rewrites the branches with a force
-push: ask first. Without `--no-trunk` it would also move the approved design
-branch onto the latest `main`.
+If the branch is out of line with the ones below, or there are branches above it that
+don't have its new commits yet, `gh stack rebase --no-trunk` followed by
+`gh stack push` realigns them. It rewrites the branches with a force push: ask first.
+Without `--no-trunk` it would also move the approved design branch onto the latest
+`main`.
 
 ## Merging
 

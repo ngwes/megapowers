@@ -15,6 +15,8 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Save plans to:** `.megapowers/plans/<branch name, with / written as ->.md` in the repo
   root, such as `.megapowers/plans/feature-CARD-1-discount-storage.md`
+- **If this branch already has a plan,** add the new tasks at its end and continue the
+  numbering. The finished tasks stay: the ledger recognizes a task by its number.
 - **Plans are working files: never commit them.** If `.megapowers/.gitignore` is
   missing, create it with the single line `*`, then check with
   `git check-ignore <plan path>`.
@@ -71,12 +73,15 @@ write a design on your own.
 
 - Every change needs a design document, unless it is trivial: there is one sensible
   way to do it, it leaves open no choice about behavior that your human partner would
-  want to make, and it doesn't touch a contract used by other services (API, event, message), a database schema
-  or its data, authentication, permissions or sensitive data, a new dependency or a
-  new piece of infrastructure. Many files can still be trivial, as in a rename.
+  want to make, and it doesn't touch a contract used by other services (API, event,
+  message), a database schema or its data, authentication, permissions or sensitive
+  data, a new dependency or a new piece of infrastructure. Many files can still be
+  trivial, as in a rename.
 - If it isn't trivial, say why, recommend a design first, even a short one, and
-  wait: your human partner decides. If they already said that it is trivial or that
-  no design is needed, name the risk in one line and go on.
+  wait: your human partner decides.
+- They said that no design is needed: name the risk in one line and go on.
+- They said that it is trivial, but it touches a contract or something else in the
+  list: say which, once, and wait for their answer.
 - In the header, **Spec** is `none`, followed by the request in a line or two and
   by what your human partner confirmed about it. Wherever this skill says "the
   spec", read that.

@@ -177,11 +177,14 @@ product code. Tell them in a few lines:
   data, new dependency or infrastructure touched. If it isn't, say why and recommend
   a design first, even a short one.
 
-Then ask whether to go on and on which branch: the types listed in the repo's
-instructions (`AGENTS.md`, `CLAUDE.md`) if there is a list, otherwise `bugfix` or
-`hotfix`. Never fix on `main`. If you are on the branch of other work, ask them to
-switch to an up-to-date default branch. If they already asked for the fix and named the
-branch, and there is one sensible fix, report and go on without waiting.
+Then ask whether to go on. If they already asked for the fix, there is one sensible
+way and the branch is settled, report and go on without waiting. The branch:
+
+- **The bug is in the work of the PR you are on:** fix it here, without asking.
+- **Otherwise** it goes on its own branch, never on `main`. If they didn't name one,
+  ask for the type: the ones listed in the repo's instructions (`AGENTS.md`,
+  `CLAUDE.md`) if there is a list, otherwise `bugfix` or `hotfix`. If you are on the
+  branch of other work, ask them to switch to an up-to-date default branch.
 
 A failure that comes up while you carry out an agreed plan or task doesn't need
 this stop, as long as the fix stays inside that task.

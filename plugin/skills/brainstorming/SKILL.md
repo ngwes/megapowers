@@ -27,14 +27,18 @@ Take the first one that fits:
   design doc, even of a few lines. Say which one it touches, then follow the steps
   below.
 - **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task, with no document. In a repo, ask
-  which branch first (see Your First Message). Then do it, and say what you
-  did.
-- **A new standalone thing that fits in one file** (a script, a
-  one-off tool), where anything they left out has an obvious default.
-  In a repo, ask which branch first. Build it, and say what you built and
-  which defaults you chose.
-  They'll tell you what to change.
+  blue"), or it is a new standalone thing that fits in one file (a script, a
+  one-off tool) where anything they left out has an obvious default. There's no
+  document and no plan:
+  1. Show the change, the actual lines when they fit in a message. Otherwise
+     say in a few lines what you will build and which defaults you chose.
+  2. Ask for their yes and, in a repo, for the branch (see Your First Message).
+  3. With both, make it, test-first where there's behavior to test.
+  4. In a repo, commit it, offer a review (megapowers:requesting-code-review)
+     and ask how to publish it (megapowers:finishing-a-development-branch).
+
+  If they asked for a design document in so many words, write a short one
+  instead, however small the change.
 - **Something non-trivial is missing.** Start the conversation.
 
 Before you start implementing, you must, in order:
@@ -48,16 +52,6 @@ Before you start implementing, you must, in order:
 If nothing is open when you write your first message and there's one
 sensible way, steps 1 to 3 happen in that message (see Your First
 Message).
-
-If the whole change fits in a message (the actual lines you'd add or
-edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes and for the branch. With both, make it,
-test-first where there's behavior to test. There's no design doc and no plan for a
-change you showed whole. If they asked for a design document in so many
-words, write a short one, however small the change.
-
-That path is not open for a change that touches a contract, data, permissions or
-the other things in the first point above.
 
 Your human partner's word wins over this process. If they ask to skip a step,
 say in one line what is being skipped, then do as they ask.
@@ -126,25 +120,10 @@ Move the work forward, with one of these:
   I'd lead with hours and what's in the case today; taking orders is a
   different site. What do you want someone to do when they land on it?"
 
-How the message ends depends on whether their message asked for
-brainstorming:
-
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. After your
-  question, end with the design you'd build if it were your call, so
-  they can take it whole: "If I were designing this myself, I would..."
-  then the design as they'd meet it: what they'd see and do (the page,
-  the command, the email) and the rules that matter, in up to 200-300
-  words on top of the rest of the message. If they've talked about how
-  it gets made, include your calls on that; otherwise leave the how
-  out. Then "If that
-  sounds right, say so and I'll run with it." If they say so, that's
-  their approval of the approach and the design: write the short design
-  doc as you stated it, then follow After the Design. If they tell you instead
-  to skip the questions or just build it, this skill is done: state any
-  significant how-it-gets-made choice (platform, language, medium) in
-  one plain line, then do what they asked through the normal workflow.
+End there: they asked for this conversation. If they tell you to skip the
+questions or just build it, this skill is done: say any significant
+how-it-gets-made choice (platform, language, medium) in one plain line, then
+do what they asked with megapowers:test-driven-development.
 
 If the work changes files in a repo, also ask in this message which type of
 branch this is, with or without a design document: nothing is ever changed on

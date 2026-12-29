@@ -29,8 +29,8 @@ Only reading, no announcements about what you will choose:
   (`.megapowers/sdd/<plan-basename>/progress.md`).
 
 If the ledger shows this plan already under way with the mode and answers
-recorded, don't ask those again: check the branch as in step 2, ask only what is
-new, or resume.
+recorded, don't ask those again: check the uncommitted files and the branch as in
+step 2, ask only what is new, or resume.
 
 ## 2. Look for what is not decided
 
@@ -62,6 +62,9 @@ Also ask when the plan contradicts the spec or the code, when the design PR has
 not been declared approved, or when the plan's branch is `main` or `master`. A
 plan whose Spec is `none` has no design: don't ask for its approval, and read the
 request written there as the spec.
+
+Run `git status --porcelain`. If it lists files, show them and ask what to do before
+you start: they may be your human partner's work, or a task that was interrupted.
 
 Check that you are on the right branch, also when you resume:
 

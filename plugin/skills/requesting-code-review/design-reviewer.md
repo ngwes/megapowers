@@ -9,6 +9,8 @@ Subagent (general-purpose):
     will approve or reject the approach based on it.
 
     Design document: [DOCUMENT_PATH]
+    Branch: [BRANCH]. If it isn't the one checked out here, read the document and
+    the code with `git show [BRANCH]:<path>`. Never switch branch.
     Card: [CARD, or "none: the request and the acceptance criteria are in the document"]
     [ASPECT — full review only: "Review only this aspect: ... Other
     reviewers cover the rest."]
