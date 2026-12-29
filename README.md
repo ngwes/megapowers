@@ -10,7 +10,7 @@ The idea fits in five lines:
 - **Same process for everybody**, including people who have never worked with an agent.
 - **Plain words are enough.** There are commands, but [you don't have to use them](#you-dont-have-to-type-the-commands).
 
-**Contents:** [The name](#the-name) · [Why a fork](#why-a-fork) · [How it works](#how-it-works) · [What it is made of](#what-it-is-made-of) · [Install](#install) · [Other agents](#other-agents) · [Together with superpowers](#using-it-together-with-superpowers) · [Quick start](#quick-start) · [End-to-end example](#end-to-end-example) · [Other use cases](#other-use-cases) · [Choices you will be asked to make](#choices-you-will-be-asked-to-make) · [The rules in detail](#the-rules-in-detail) · [Troubleshooting](#troubleshooting) · [Status](#status) · [Contributing](#contributing) · [Maintaining your own fork](#maintaining-your-own-fork) · [Credits and license](#credits-and-license)
+**Contents:** [The name](#the-name) · [Why a fork](#why-a-fork) · [How it works](#how-it-works) · [What it is made of](#what-it-is-made-of) · [Install](#install) · [Other agents](#other-agents) · [Together with superpowers](#using-it-together-with-superpowers) · [Quick start](#quick-start) · [End-to-end example](#end-to-end-example) · [Other use cases](#other-use-cases) · [Choices you will be asked to make](#choices-you-will-be-asked-to-make) · [The rules in detail](#the-rules-in-detail) · [Troubleshooting](#troubleshooting) · [What is tested](#what-is-tested) · [Contributing](#contributing) · [Maintaining your own fork](#maintaining-your-own-fork) · [Credits and license](#credits-and-license)
 
 ## The name
 
@@ -167,7 +167,7 @@ copilot plugin update megapowers@megapowers
 
 ## Other agents
 
-**The tests were done with Claude Code.** The other agents support megapowers in the same way: the skills are plain text files in the open [Agent Skills](https://agentskills.io) format, each agent loads the same ones, and none of them needs a feature that only Claude Code has. The agents below have been checked to find all twelve skills, but a whole card hasn't been run with them yet.
+**The whole process is tested on Claude Code.** The other agents support megapowers in the same way: the skills are plain text files in the open [Agent Skills](https://agentskills.io) format, each agent loads the same ones, and none of them needs a feature that only Claude Code has. The table says what has been checked on each one.
 
 | Agent | How to install it | Checked |
 |---|---|---|
@@ -652,17 +652,20 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 | It asks too many questions while it works | The plan was too vague. Tell it to improve the plan first |
 | A colleague can't find the plan | It is only on the PC of whoever wrote it. Send them the file |
 
-## Status
+## What is tested
 
-An early version, tried so far by one person, on a sample repo. The current version and what changed in each one are in the [changelog](CHANGELOG.md).
+Megapowers is tested on a [sample repo](test-env/sample-repo/main), a small .NET order service, by following a [guide](test-env/README.md) that says what the agent must do at each step.
 
-| | |
+| Area | What the tests cover |
 |---|---|
-| **Tried** | A full card with Claude Code, from design to the merge of a stack of three PRs |
-| **Tried in part** | A request without a card, only in simulation. GitHub Copilot CLI and the [other agents](#other-agents): they install it and find the skills, but the full flow hasn't been tested with them |
-| **Not tried yet** | A feature on several real repos, large codebases, more than one developer |
+| **The process** | From the design to the merge of the stack on GitHub, starting from a card or from a spoken request. Plans run by a single agent and with subagents |
+| **Direct requests** | Small changes, bugs, reviews, comments on a PR, additions to a published PR, interrupted work |
+| **Different repos** | Own branch types, a default branch that isn't `main`, no `gh stack`, a conflict with `main`, a design that spans two repos |
+| **Agents** | The whole process on Claude Code. For the others, see [what has been checked](#other-agents) |
 
-To try it without touching your own repos, use the [test environment](test-env/README.md).
+The sample repo is small: in a large codebase, start with a small card.
+
+To try it without touching your own repos, use the same [test environment](test-env/README.md). The current version and what changed in each one are in the [changelog](CHANGELOG.md).
 
 ## Contributing
 

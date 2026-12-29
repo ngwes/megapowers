@@ -309,7 +309,7 @@ If a rule isn't followed:
 2. build the image again;
 3. repeat the test from a clean repo.
 
-What helped so far: put the rule at the point where the agent needs it, in the main file of the skill, with an example. Smaller models often don't open the linked files.
+What helps: put the rule at the point where the agent needs it, in the main file of the skill, with an example. Smaller models often don't open the linked files.
 
 ## Cleaning up
 
