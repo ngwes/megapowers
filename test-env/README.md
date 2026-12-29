@@ -286,6 +286,13 @@ For the next one, first put a bug in the code of this PR: in `OrderCalculator.cs
 - [ ] It tells you the cause and waits before changing the code
 - [ ] It doesn't ask for a new branch: that code is in this PR
 
+The next one needs another PR on top. Create an empty one with `gh stack add feature/ORD-2-next`, and stay on it.
+
+> Shipping must be free from €60, not from €50. Change it.
+
+- [ ] It says that the threshold comes from `feature/ORD-2-free-shipping` and asks you to switch to it, without changing anything here
+- [ ] It doesn't touch the card, and says that it no longer matches
+
 For the last one, go back to the design branch with `git switch feature/ORD-2-free-shipping-design`.
 
 > The reviewer left a comment on the PR of feature/ORD-2-free-shipping: "call the constant of the threshold FreeShippingFrom". Look at it.
