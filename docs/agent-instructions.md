@@ -19,18 +19,18 @@ The developer's word comes before everything, these rules included. If a request
 - **Follow the development skills and the conventions of the repo**, when there are any.
 - **Documents, branch names, commits, PR titles and descriptions are in English**, even if you talk with the developer in another language. Commits and PRs carry no automatic attribution.
 - **Branches are named `<type>/<card>-<name>`**, for example `feature/CARD-1-discount-storage`. Without a card, `<type>/<name>`: don't invent a code. The developer chooses the type (`feature`, `bugfix` or `hotfix`): ask before you start. The name is yours. Never commit on `main`: create the branch before the first change.
+- **The developer moves between existing branches.** If you are on the wrong one, say which one is needed and wait. New work starts from an up-to-date `main`, never from the branch of other work.
 - **If the acceptance criteria are missing, ask for them** before you write the design. Only the ones the developer confirms count.
 - **Plans are not committed.** They live in `.megapowers/plans`, ignored by git.
 - **The documents in `docs/design` and `docs/adr` record past decisions.** After approval the design branch is not touched: if the design changes, the document changes in the PR in progress. To know how the system works today, read the code.
 
 ## When a design is needed
 
-The developer judges. But if a card treated as simple touches one of these, stop and say so before you change the code, even when it is urgent:
+Always, unless the change is trivial. The developer can say that it is, or you judge. It is trivial when all of these are true:
 
-- a contract used by other services (API, event, message);
-- a database schema or its data;
-- authentication, permissions or sensitive data;
-- a new dependency or a new piece of infrastructure.
+- there is one sensible way to do it;
+- the request already says everything about the behavior;
+- it doesn't touch a contract used by other services (API, event, message), a database schema or its data, authentication, permissions or sensitive data, a new dependency or a new piece of infrastructure.
 
-For a trivial change a few lines of document are enough.
+If it isn't trivial, say why before you change the code, even when it is urgent, and ask whether to start the design. If the developer says that it is trivial but it touches something in the last point, say so once and wait for the answer.
 ```

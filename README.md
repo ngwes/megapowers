@@ -62,7 +62,7 @@ flowchart LR
 
 Plan and execution repeat for each PR of the stack. When every PR is approved, the whole stack is merged in one operation.
 
-A simple change doesn't need any of this: see [A simple change](#a-simple-change).
+A trivial change doesn't need any of this: see [A trivial change](#a-trivial-change).
 
 ### You don't have to type the commands
 
@@ -72,11 +72,11 @@ The commands are a shortcut. You can ask in your own words, in your own language
 |---|---|
 | Design | "Let's design this card: docs/card/ORD-1.md" |
 | Plan | "The design is approved, let's go on" |
-| Execution | "Run the plan", or "let's go on" once the plan is ready |
+| Execution | "Run the plan" |
 
-In the full test run only `/brainstorming` was typed: every plan and every execution started with "let's go on".
+When a phase is finished you can also just say "let's go on": the agent should understand from the conversation which phase comes next. If it doesn't, name the phase.
 
-**Be explicit about the design.** The agent never starts one on its own. If you only describe a feature ("we need to let customers cancel an order"), it may go straight to the code. Say that you want a design, or type `/brainstorming`, which leaves no doubt.
+**Be explicit about the design.** The agent never starts one on its own. If you only describe a feature ("we need to let customers cancel an order") or say "do this card", it checks whether the change is [trivial](#when-a-design-is-needed): if it isn't, it asks you whether to start the design. To skip that question, say that you want a design or type `/brainstorming`.
 
 ## What it is made of
 
@@ -98,11 +98,11 @@ Twelve skills. A skill is a text file with instructions that the agent loads whe
 | `subagent-driven-development` | Runs the plan with one subagent per task and a review after each |
 | `requesting-code-review` | Offers a [review](#which-review-none-light-or-full) of the design or of the code: none, light or full |
 | `finishing-a-development-branch` | Checks the tests, writes the [ADR](#adrs) if there is something to record, asks how to publish |
-| `test-driven-development` | The test first, then the code |
+| `test-driven-development` | For a change you ask for directly: checks whether it needs a design and on which branch it goes. Then the test first, and the code after |
 | `systematic-debugging` | The root cause first, then the fix |
 | `receiving-code-review` | Checks the reviewers' comments before applying them |
 | `verification-before-completion` | No "it works" without having run the check |
-| `using-git-worktrees` | A separate working folder, only when you ask for it |
+| `using-git-worktrees` | A separate working folder, only when you ask for it. It isn't part of the process [yet](https://github.com/ngwes/megapowers/issues/2) |
 
 They can also be used on their own: see [Other use cases](#other-use-cases).
 
@@ -155,7 +155,7 @@ copilot plugin update megapowers@megapowers
 ### Prepare each repo
 
 1. Add `.megapowers/` to its `.gitignore`. The agent keeps its plans and working notes in that folder: they are useful only while you work, and in a PR they would be extra files for the reviewer to read. The decisions worth keeping are already in the design document, in the ADRs and in the PR description. The agent also hides the folder from git by itself when it writes the first plan, so this line is a safety net in case it forgets.
-2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It isn't required, but it covers the requests you make outside the skills.
+2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It isn't required, but it makes the rules hold also when a request doesn't start any skill, such as a change to a configuration file.
 3. If your branches use types other than `feature`, `bugfix` and `hotfix`, list them in `AGENTS.md` or `CLAUDE.md`. The agent then offers yours instead of the standard ones:
 
    ```markdown
@@ -376,17 +376,17 @@ What remains in the repo: the code, its tests, one design document and two ADRs.
 
 Paste the text of the card if it isn't in the repo. The agent takes the code and the acceptance criteria from it, and asks only about what the card doesn't say. Everything else is like the example above.
 
-### A simple change
+### A trivial change
 
-You judge whether a card is simple. If it is, ask for it directly, without a design:
+Every change has a design document, unless it is [trivial](#when-a-design-is-needed). If it is, ask for it directly:
 
 > **You:** Branch `feature/ORD-7-order-line-notes`. Add an optional `Notes` text to `OrderLine`, with a test.
 
-The agent writes the test and the code, then asks how to publish. A stack can contain a single PR.
+The agent writes the test and the code, then asks how to publish. If you don't name the branch, it asks for the type before it touches anything. If the change doesn't look trivial to it, it says why and asks whether to start a design. A stack can contain a single PR.
 
 ### A small change that touches a contract
 
-> **You:** Do docs/card/ORD-3.md, it's a simple change.
+> **You:** Do docs/card/ORD-3.md, it's a trivial change.
 >
 > **Agent:** ORD-3 renames a field of `OrderCreated`, which billing and warehouse read: when we publish the new name, their code stops finding the old one. I recommend a short design first. Shall I write it, or do you want to go on without it?
 
@@ -409,12 +409,12 @@ Urgency doesn't change the process: what counts is how complex the change is.
 | Urgent change | What to do |
 |---|---|
 | Trivial | Straight to the code |
-| Trivial, but it touches a contract, data, permissions or infrastructure | A design of a few lines and a quick approval |
-| Significant | The full flow, with more people on it |
+| Small, but it touches a contract, data, permissions or infrastructure | A design of a few lines and a quick approval |
+| Everything else | The full flow, with more people on it |
 
 ### A plan without a design
 
-For work that is clear but has several steps, such as a large mechanical change:
+For work with nothing to decide but several steps, such as a large mechanical change:
 
 > **You:** Make a plan to rename `OrderLine` to `OrderItem` everywhere.
 
@@ -422,8 +422,8 @@ You don't have to say that there is no design: the agent looks for one and tells
 
 | What it finds | What it does |
 |---|---|
-| No design, and the work is clear | Asks for the type of branch and writes the plan, with your request in place of the design |
-| No design, and the change touches a contract, data, permissions or infrastructure, or there is an important choice to make | Says which, recommends a short design and waits for you |
+| No design, and the work is [trivial](#when-a-design-is-needed), however long | Asks for the type of branch and writes the plan, with your request in place of the design |
+| No design, and the work isn't trivial | Says why, recommends a design and waits for you |
 | A design you haven't declared approved | Asks whether it is approved |
 
 If you add "no design needed", it names the risk in one line, if there is one, and goes on. Then `/start-plan` runs the plan.
@@ -446,13 +446,15 @@ The agent changes the design document **in the PR it is working on**, never in P
 
 ### Comments from a reviewer
 
-> **You:** The PR of `feature/ORD-4-mark-order-shipped` has comments. Look at them.
+Switch to the branch of that PR with `gh stack checkout feature/ORD-4-mark-order-shipped`, then:
 
-The agent checks each comment against the code before it applies it, and tells you if one is wrong. You decide what to change. If the PR has others on top, they have to be realigned with `gh stack rebase` and `gh stack push`: it asks first, because this rewrites the branches.
+> **You:** This PR has comments. Look at them.
+
+The agent checks each comment against the code before it applies it, and tells you if one is wrong. You decide what to change. If the PR has others on top, they have to be realigned with `gh stack rebase --no-trunk` and `gh stack push`: it asks first, because this rewrites the branches. PR 1 stays as it was approved.
 
 ### Work that was interrupted
 
-You closed the terminal, or the PC restarted. Reopen the session with `claude --continue`, or open a new one and type:
+You closed the terminal, or the PC restarted. Reopen the session with `claude --continue`, or open a new one on the branch of the plan and type:
 
 > **You:** /start-plan resume the plan of feature/ORD-4-cancel-order
 
@@ -522,16 +524,17 @@ The agent applies these rules on its own. You don't need to know them to start, 
 
 ### When a design is needed
 
-You judge. A simple card goes straight to the code. A card is **not simple**, even if only a few lines change, when it touches one of these:
+**Always, unless the change is trivial.** You can say that it is trivial, or let the agent judge. For the agent a change is trivial when all of these are true:
 
-- a contract used by other services (API, event, message);
-- a database schema or its data;
-- authentication, permissions or sensitive data;
-- a new dependency or a new piece of infrastructure.
+- there is one sensible way to do it;
+- the request already says everything about the behavior;
+- it doesn't touch a contract used by other services (API, event, message), a database schema or its data, authentication, permissions or sensitive data, a new dependency or a new piece of infrastructure.
 
-If the code ends up changing the design of the system and there is no document, the card wasn't simple.
+The number of lines doesn't count: renaming a class in fifty files can be trivial, renaming one field of an event isn't.
 
-If you start a design for a very small change, the agent may show you the change itself and ask for your yes, without writing a document. Say so if you want one anyway.
+If you say that a change is trivial and it touches something in the last point, the agent tells you once and waits for your answer. Your word decides.
+
+The document can be short: for a small change, a line or two for each point. If you start `/brainstorming` for something trivial, the agent may show you the change itself and ask for your yes and for the branch, without writing a document. Say so if you want one anyway.
 
 ### What the design document contains
 
@@ -602,13 +605,15 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 | Create the stack with the design branch | `gh stack init` | The agent |
 | Add the branch of the next PR on top | `gh stack add` | The agent |
 | Publish branches and PRs | `gh stack submit` | The agent or you, as you choose |
-| Realign after a change lower down | `gh stack rebase`, then `gh stack push` | The agent, after asking you |
+| Move to another branch of the stack | `gh stack checkout <branch>` | You |
+| Realign after a change lower down | `gh stack rebase --no-trunk`, then `gh stack push` | The agent, after asking you |
 | Merge the whole stack in one operation | `gh stack merge` | You |
 
 - PR 1 contains only the design, and stays open until the whole stack is merged.
 - Every other PR contains the code, the tests and, if needed, the ADR.
 - Build and tests of each PR pass without the ones that come after.
 - The review of a PR looks only at that PR, not at the ones below it.
+- **The agent creates new branches, you move between the existing ones.** If you are on the wrong one, it tells you which one is needed and waits. A new card starts from an up-to-date `main`, never from the branch of another card.
 - PRs are created as drafts, and the agent never merges.
 - The merge happens once, when every PR is approved. The checks and approvals required by the repo apply to each PR.
 
@@ -706,6 +711,8 @@ What changed from superpowers 7.1.0:
 - rewrote `requesting-code-review` and `finishing-a-development-branch`;
 - adapted `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`;
 - added a stop before the fix to `systematic-debugging`, and how to handle the comments on a stacked PR to `receiving-code-review`;
+- added to `test-driven-development` a check on the document and on the branch before the first test;
+- removed the flowcharts, which repeated the text;
 - in the others, almost only names and paths.
 
 ## Credits and license
