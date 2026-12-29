@@ -18,7 +18,7 @@ The developer's word comes before everything, these rules included. If a request
 - **Change only the code the agreed task needs.** Report the rest without touching it.
 - **Follow the development skills and the conventions of the repo**, when there are any.
 - **Documents, branch names, commits, PR titles and descriptions are in English**, even if you talk with the developer in another language. Commits and PRs carry no automatic attribution.
-- **Branches are named `<type>/<card>-<name>`**, for example `feature/CARD-1-discount-storage`. Without a card, `<type>/<name>`: don't invent a code. The developer chooses the type (`feature`, `bugfix` or `hotfix`): ask before you start. The name is yours.
+- **Branches are named `<type>/<card>-<name>`**, for example `feature/CARD-1-discount-storage`. Without a card, `<type>/<name>`: don't invent a code. The developer chooses the type (`feature`, `bugfix` or `hotfix`): ask before you start. The name is yours. Never commit on `main`: create the branch before the first change.
 - **If the acceptance criteria are missing, ask for them** before you write the design. Only the ones the developer confirms count.
 - **Plans are not committed.** They live in `.megapowers/plans`, ignored by git.
 - **The documents in `docs/design` and `docs/adr` record past decisions.** After approval the design branch is not touched: if the design changes, the document changes in the PR in progress. To know how the system works today, read the code.

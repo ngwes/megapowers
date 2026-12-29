@@ -58,7 +58,9 @@ a list, otherwise `feature`, `bugfix` or `hotfix`. Then name it
 yours, short and in English.
 
 Also ask when the plan contradicts the spec or the code, when the design PR has
-not been declared approved, or when the branch is `main` or `master`. Don't ask
+not been declared approved, or when the plan's branch is `main` or `master`. A
+plan whose Spec is `none` has no design: don't ask for its approval, and read the
+request written there as the spec. Don't ask
 about local details the repo's conventions settle.
 
 ## 3. Ask, once
@@ -101,7 +103,10 @@ renaming it costs more.
 If the plan's branch doesn't exist yet, check out the topmost branch of the stack
 and create it there with `gh stack add <branch>`, so it belongs to the stack from
 the start. If the base branch isn't in a stack, run
-`gh stack init <branches, bottom to top>` first. If `gh stack` is missing, say so
+`gh stack init <branches, bottom to top>` first. When the base is the repo's
+default branch, as in a plan without a design, start the stack with
+`gh stack init <branch>`, which creates the branch there. Never list the default
+branch in `gh stack init`: it would become a branch of the stack. If `gh stack` is missing, say so
 and ask.
 
 Then tell your human partner, in a short message of its own, that the

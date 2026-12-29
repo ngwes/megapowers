@@ -72,8 +72,7 @@ changed, then do it.
   asked to execute it with a single agent.
 - Your harness has no subagent tool. Never fabricate a dispatch; run the
   plan here.
-- Tasks are mostly independent — the same precondition as
-  megapowers:subagent-driven-development.
+- The tasks are few, or tightly linked to each other: one context sees them all.
 
 A fully specified plan makes inline execution transcription plus testing:
 it runs well on a mid-tier session model. Tell your human partner so when they choose inline.
@@ -128,7 +127,8 @@ digraph process {
 
 **Before you start:** check that the design this plan implements has an
 approved design PR. If your human partner hasn't said so, ask. For work that
-spans services, that means the design PRs of all the repos involved.
+spans services, that means the design PRs of all the repos involved. A plan whose
+Spec is `none` has no design: there is nothing to check.
 
 **Work on the branch of this PR.** Run `git branch --show-current`. On any
 branch other than `main` or `master`, stay there: it is the branch the stack
@@ -169,7 +169,8 @@ and the new one resumes from the same ledger.
 Read the plan once, note its context and Global Constraints, and create a
 todo per task. If the plan names a Spec, read that too: the spec is the
 authority the plan argues from. If the plan contradicts it, or a case is left
-open by both, ask. A plan with no reachable spec is itself a question.
+open by both, ask. A plan with no reachable spec is itself a question,
+unless its Spec is `none`: then the request written there is the authority.
 
 **REQUIRED SUB-SKILL:** load megapowers:test-driven-development now,
 before Task 1. It governs every step of every task below; a plan whose

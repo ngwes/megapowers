@@ -72,7 +72,8 @@ Subagent (general-purpose):
     clear message, read the actual text and judge whether a person would
     understand the reason from it, in each case the criterion names. A criterion
     not met, or met only in part, is at least Important. Name the ones left to
-    other PRs of the stack.
+    other PRs of the stack. If the requirements above say that no criteria were
+    given, write that in your report and skip this part: don't invent any.
 
     **Plan alignment:**
     - Does the implementation match the plan / requirements?

@@ -48,21 +48,55 @@ message: your human partner would see text, not a question.
 Check first that I can publish: `gh stack --version`, `gh auth status` and `git remote -v`. If
 one is missing, say which in the summary, leave out option 2, and still ask:
 
-1. **You publish it** with `gh stack submit`; I leave the branch here
-2. **I publish it now** with `gh stack submit`
+1. **You publish it** with `gh stack submit --auto`; I leave the branch here with
+   title and description ready
+2. **I publish it now** with `gh stack submit --auto`
 3. **Keep it local** for now
 
-The base branch is the one named in the plan; for the design branch it is the
-repo's default branch. If it isn't clear, ask.
+The base branch is the one named in the plan; for the design branch, and for a PR
+without a design, it is the repo's default branch. If it isn't clear, ask. If the
+work was committed on the default branch itself, say so and ask which branch to
+move it to: a PR needs one.
 
 Wait for the answer. Never push, open a PR or merge without it.
 
-## 5. Publish, only for option 2
+## 5. Write title and description, whatever the option
+
+The plan and the notes are not in the repo: the PR description is where the
+decisions remain. Write it now, also when the PR is published later or by someone
+else.
+
+- Title and description are in English, with no attribution line at the end
+  ("Generated with ..." and similar), even if your default is to add one.
+- The description links the design document and the ADR, if there are any, and
+  lists the other decisions your human partner made during the work. Don't link
+  the plan.
+- Links must be full URLs, relative ones don't open:
+  `https://github.com/<owner>/<repo>/blob/<commit>/<path>`, with the last commit
+  of this branch, so they still work after the merge.
+- If any findings were left unfixed, list them for your human partner and let them
+  choose what to report.
+
+Save the description, without the title, in
+`.megapowers/pr/<branch name, with / written as ->.md`. The folder is ignored by
+git, like the plans: if `.megapowers/.gitignore` is missing, create it with the
+single line `*`. For options 1 and 3, give your human partner the path and these
+commands with the real values filled in, then stop. If the branch isn't in a stack
+yet, put the `gh stack init` or `gh stack add` command of step 6 before them:
+
+```bash
+gh stack submit --auto      # creates the PRs as drafts
+gh pr edit <branch> --title "<title>" --body-file <path of the description>
+```
+
+## 6. Publish, only for option 2
 
 - `gh stack view` shows whether the branch is already in the stack. If it
   isn't, show your human partner the `gh stack` command you would use to add
   it, and run it once they agree. A new stack from existing branches, bottom
-  first: `gh stack init <design-branch> <this-branch>`. A branch on top of an
+  first: `gh stack init <design-branch> <this-branch>`, or only
+  `gh stack init <this-branch>` when there is no design. Never list the default
+  branch. A branch on top of an
   existing stack: check out the topmost branch, then
   `gh stack add <this-branch>`. If the stack exists on GitHub but not here,
   `gh stack checkout <stack-number>` first.
@@ -73,16 +107,9 @@ Wait for the answer. Never push, open a PR or merge without it.
   the stack.
 - If `gh stack` is not available, say so and stop. Don't replace it with
   another command on your own.
-- `--auto` only generates titles. Write title and description afterwards with
-  `gh pr edit <number> --title ... --body-file ...`, only on PRs created now.
-- Title and description are in English, with no attribution line at the end
-  ("Generated with ..." and similar), even if your default is to add one. The description links the design
-  document and the ADR, if there is one, and lists the other decisions your human partner made during the work: the
-  plan and the notes are not in the repo, so this is where they remain. Don't
-  link the plan. Links in a PR description must be full URLs, relative ones don't
-  open: `https://github.com/<owner>/<repo>/blob/<commit>/<path>`, with the last
-  pushed commit of this branch, so they still work after the merge. If any findings were left unfixed, list them for your human partner and
-  let them choose what to report.
+- `--auto` only generates titles. Put in the title and the description of step 5
+  afterwards with `gh pr edit <branch> --title ... --body-file ...`, only on PRs
+  created now.
 
 If the branch is out of line with the ones below, `gh stack rebase` followed
 by `gh stack push` realigns it. It rewrites the branches with a force push:

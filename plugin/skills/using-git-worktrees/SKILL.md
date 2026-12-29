@@ -105,7 +105,11 @@ Skip this check if the selected directory is outside the repository (for example
 git check-ignore -q "<project-local-worktree-dir>/"
 ```
 
-**If NOT ignored (exit 1):** Add to `.gitignore`, commit the change, then proceed.
+**If NOT ignored (exit 1):** ignore it only on this machine, without touching the branch you are on, then proceed:
+
+```bash
+echo "<project-local-worktree-dir>/" >> "$(git rev-parse --git-common-dir)/info/exclude"
+```
 
 **Why critical:** Prevents accidentally committing worktree contents to repository.
 
@@ -115,13 +119,20 @@ git check-ignore -q "<project-local-worktree-dir>/"
 # Determine path based on chosen location
 worktree_path="$LOCATION/$BRANCH_NAME"
 
-git worktree add "$worktree_path" -b "$BRANCH_NAME"
+# An existing branch is checked out as it is; a new one is created with -b
+if git show-ref --verify --quiet "refs/heads/$BRANCH_NAME"; then
+    git worktree add "$worktree_path" "$BRANCH_NAME"
+else
+    git worktree add "$worktree_path" -b "$BRANCH_NAME"
+fi
 cd "$worktree_path"
 ```
 
 **Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
 
 ## Step 2: Project Setup
+
+**Bring the plan along.** `.megapowers/` is ignored by git, so the new worktree doesn't have it. Copy that folder from the checkout you started from, `.gitignore` included, and work on the copy: the ledger must stay next to the plan you are executing.
 
 Auto-detect and run appropriate setup:
 
@@ -173,7 +184,7 @@ Ready to implement <feature-name>
 | `worktrees/` exists | Use it (verify ignored) |
 | Both exist | Use `.worktrees/` |
 | Neither exists | Check instruction file, then default `.worktrees/` |
-| Directory not ignored | Add to .gitignore + commit |
+| Directory not ignored | Add to `info/exclude`, no commit |
 | Permission error on create | Sandbox fallback, work in place |
 | Tests fail during baseline | Report failures + ask |
 | No package.json/Cargo.toml | Skip dependency install |

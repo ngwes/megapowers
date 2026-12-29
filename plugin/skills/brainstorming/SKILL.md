@@ -43,7 +43,8 @@ If the whole change fits in a message (the actual lines you'd add or
 edit, a fix or a tweak), showing it is the design. Show the change, say
 why this way, and ask for their yes. With their yes, make it, test-first
 where there's behavior to test. There's no design doc and no plan for a
-change you showed whole.
+change you showed whole. If they asked for a design document in so many
+words, write a short one, however small the change.
 
 That path is not open, however small the edit, when the change touches a
 contract used by other services (API, event, message), a database schema or
@@ -104,7 +105,8 @@ Move the work forward, with one of these:
   sensible way: end with the short design itself (the approach, a line on
   why the others don't fit, and the design in a few lines) and ask them
   to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
+  the short design doc as approved, then follow After the Design. It never
+  starts the plan.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** if there's a project to read, what you find usually
   turns a loose request into specific decisions: say what you found and

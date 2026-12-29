@@ -32,12 +32,23 @@ already in the code stay as they are.
 
 ## Before You Write
 
+- **No design?** When your human partner asks for a plan and there is no design,
+  or they say none is needed, see [Without a design](#without-a-design). The
+  points below about the design don't apply.
 - **The design PR must be approved.** Your human partner's word is enough, also
   in the form "it's fine, let's go on": don't look for the approval on GitHub and
   don't ask again. If they haven't said so, ask. For work that spans services, that means the design PRs of all the
   repos involved.
+- **Read the code this PR starts from.** The design document and the code of the
+  PRs below are on the branches of the stack, not on the default branch. If you
+  are not on the stack, as in a new session, find its branches with
+  `git branch -a`, move to one with `gh stack checkout <branch>`
+  (`git switch <branch>` if it isn't in a stack), and use `gh stack view` to see
+  the others. Then check out the topmost branch and read
+  there. If there are uncommitted changes, ask before you switch.
 - **One plan covers one PR of the stack** listed in the design. If they didn't
-  say which, ask. Build and tests must pass with this PR alone, without the
+  say which, take the first one that has no code yet and say which you took. Ask
+  only if you can't tell. Build and tests must pass with this PR alone, without the
   ones that come after it.
 - **Name the base branch**: the branch of the PR below this one.
 - **Your human partner decides.** When the design leaves open a choice about
@@ -50,6 +61,20 @@ already in the code stay as they are.
   question. When it says nothing and this PR reads some data, decides on it and
   then writes or publishes, ask, with ignoring it among the options, and record
   the answer in the plan's Global Constraints.
+
+### Without a design
+
+Say in one line that there is no design, then go on. Don't ask for an approval
+and don't write a design on your own.
+
+- If the change touches a contract used by other services (API, event, message),
+  a database schema or its data, authentication, permissions or sensitive data,
+  or a new dependency or piece of infrastructure, say which one and recommend a
+  short design first. Your human partner decides.
+- In the header, **Spec** is `none`, followed by the request in a line or two and
+  by what your human partner confirmed about it. Wherever this skill says "the
+  spec", read that.
+- The plan covers one PR. Its base branch is the repo's default branch.
 
 ## Scope Check
 
@@ -100,11 +125,13 @@ independently testable deliverable.
 **Tech Stack:** [Key technologies/libraries]
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+argues from the spec, so the spec travels with it; executors read both.
+Without a design: `none`, then the request and what was confirmed about it]
 
 **Branch:** [branch of this PR]
 
-**Base branch:** [branch of the PR below this one in the stack]
+**Base branch:** [branch of the PR below this one in the stack; without a
+design, the repo's default branch]
 
 ## Global Constraints
 

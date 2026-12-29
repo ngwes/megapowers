@@ -72,7 +72,7 @@ digraph when_to_use {
     "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
     "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
     "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
-    "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
+    "Tasks mostly independent?" -> "executing-plans" [label="no - tightly coupled"];
     "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
     "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
 }
@@ -128,7 +128,8 @@ digraph process {
 
 **Before you start:** check that the design this plan implements has an
 approved design PR. If your human partner hasn't said so, ask. For work that
-spans services, that means the design PRs of all the repos involved.
+spans services, that means the design PRs of all the repos involved. A plan whose
+Spec is `none` has no design: there is nothing to check.
 
 **Work on the branch of this PR.** Run `git branch --show-current`. On any
 branch other than `main` or `master`, stay there: it is the branch the stack
@@ -162,7 +163,8 @@ a ledger file, not only in todos.
 Read the plan once, note its context and Global Constraints, and create a
 todo per task. If the plan names a Spec, read that too: the spec is the
 authority the plan argues from. If the plan contradicts it, or a case is left
-open by both, ask. A plan with no reachable spec is itself a question.
+open by both, ask. A plan with no reachable spec is itself a question,
+unless its Spec is `none`: then the request written there is the authority.
 
 Before dispatching Task 1, read [references/preflight.md](references/preflight.md)
 and run the conflict scan it describes. Its findings go
@@ -185,7 +187,7 @@ Recommend the least powerful model that can handle each role, to conserve cost a
 **Review tasks**: choose the model with the same judgment, scaled to the
 diff's size, complexity, and risk. A small mechanical diff does not need the
 most capable model; a subtle concurrency change does. Scoped re-reviews of
-small fix diffs take a cheap-to-mid tier.
+small fix diffs take a mid-tier model.
 
 **Fix-loop escalation (rounds 4-5)**: use a model at least one tier above
 the implementer that got stuck.
@@ -347,6 +349,11 @@ this session: it holds the round cap, the breaker, and the ledger line each
 round writes, and your memory of it does not survive compaction.
 
 ### 5. Complete the task
+
+**First record the Minor findings**, one line each, also when the review approves
+the task: `Task <N>: minor (deferred): <one-liner>`. An approved review often
+contains some. Your human partner is asked about each of them at the end, and
+only the ledger remembers them.
 
 When the review comes back clean — or your human partner accepted the open
 findings — append the completion line to the ledger in the same

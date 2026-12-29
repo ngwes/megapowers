@@ -200,6 +200,30 @@ You understand 1,2,3,6. Unclear on 4,5.
 ✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
 ```
 
+## Comments on a PR of the Stack
+
+1. **Move to the branch of that PR** with `gh stack checkout <branch>`, or
+   `git switch <branch>` if it isn't in a stack. If there are uncommitted changes,
+   ask first. Read all the comments:
+   `gh pr view <number> --comments` and
+   `gh api repos/{owner}/{repo}/pulls/<number>/comments`.
+2. **Check each one** against the code, the design document and the decisions listed
+   in the PR description. Change nothing yet.
+3. **Your human partner decides.** Show one list: the comment, whether it is right
+   and why, the fix you propose. Then ask which ones to apply, with the harness's
+   question tool if there is one. Apply only those.
+4. **A comment that changes the approved design** goes to your human partner on its
+   own. The document changes in the PR in progress, never in the first PR once it is
+   approved.
+5. **Fix them**, a failing test first where there is behavior to test, and run the
+   full suite. Commit on this branch.
+6. **Ask before you push.** With no PR above, `gh stack push` is enough. With others
+   above, `gh stack rebase` and then `gh stack push` realign them: it rewrites those
+   branches with a force push, so say which ones. Without it they keep the old code.
+   Run the tests on each realigned branch.
+7. **Replies on GitHub** are published in your human partner's name: propose the
+   text and post it once they agree.
+
 ## GitHub Thread Replies
 
 When replying to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.

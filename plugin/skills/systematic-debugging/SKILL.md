@@ -165,6 +165,25 @@ You MUST complete each phase before proceeding to the next.
    - Ask for help
    - Research more
 
+### Before you fix: report
+
+When your human partner asked you about a bug, stop here, before you change any
+product code. Tell them in a few lines:
+
+- the root cause and the evidence for it;
+- the fix you propose, and what it changes in behavior;
+- whether it touches a contract used by other services, a database schema or its
+  data, permissions or sensitive data, or a new dependency. If it does, recommend a
+  short design first.
+
+Then ask whether to go on and on which branch: the types listed in the repo's
+instructions (`AGENTS.md`, `CLAUDE.md`) if there is a list, otherwise `bugfix` or
+`hotfix`. Never fix on `main`. If they already asked for the fix and named the
+branch, and there is one sensible fix, report and go on without waiting.
+
+A failure that comes up while you carry out an agreed plan or task doesn't need
+this stop, as long as the fix stays inside that task.
+
 ### Phase 4: Implementation
 
 **Fix the root cause, not the symptom:**

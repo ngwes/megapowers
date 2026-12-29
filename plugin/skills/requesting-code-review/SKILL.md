@@ -56,6 +56,11 @@ If your human partner already chose level and models, don't ask again.
 - For an implementation, the base is the **base branch named in the plan**,
   not `main`: `git merge-base <base-branch> HEAD`. Otherwise the reviewer
   also sees the PRs below this one in the stack.
+- **No plan or no design**, as for a simple change or a branch written by hand:
+  the base is the one your human partner names, otherwise the branch below in the
+  stack (`gh stack view`), otherwise the repo's default branch. Ask for the
+  acceptance criteria in the same question about level and model; if there are
+  none, write "none given" in the prompt. Never work them out from the code.
 - Reviewers are read-only.
 - No subagent tool? Say so, and offer to do the review yourself as a
   separate pass, noting that it is weaker.
