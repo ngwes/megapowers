@@ -70,8 +70,8 @@ Say in one line that there is no design. Don't ask for an approval and don't
 write a design on your own.
 
 - Every change needs a design document, unless it is trivial: there is one sensible
-  way to do it, the request says everything about the behavior, and it doesn't
-  touch a contract used by other services (API, event, message), a database schema
+  way to do it, it leaves open no choice about behavior that your human partner would
+  want to make, and it doesn't touch a contract used by other services (API, event, message), a database schema
   or its data, authentication, permissions or sensitive data, a new dependency or a
   new piece of infrastructure. Many files can still be trivial, as in a rename.
 - If it isn't trivial, say why, recommend a design first, even a short one, and

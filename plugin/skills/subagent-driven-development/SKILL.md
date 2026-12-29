@@ -42,7 +42,9 @@ of a variable. Record each answer in the ledger as
 
 If the approved approach itself doesn't hold up, stop the work and say so.
 Once your human partner has the new approach approved, the design document
-changes in the PR you are working on, never on the design branch.
+changes in the PR you are working on, never on the design branch. The same goes for
+a change to the design they ask for while you work: say what it changes, and once
+they agree update the document here, together with the code.
 
 **Only what the task needs.** Change only the code the agreed task requires.
 No refactoring, renaming, reformatting or fixing of nearby problems unless

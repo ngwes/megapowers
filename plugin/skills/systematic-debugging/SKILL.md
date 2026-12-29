@@ -208,6 +208,9 @@ this stop, as long as the fix stays inside that task.
    - No other tests broken?
    - Issue actually resolved?
    - Use the `megapowers:verification-before-completion` skill before claiming success
+   - For a bug your human partner reported: commit on its branch, then offer the review
+     (`megapowers:requesting-code-review`) and ask how to publish
+     (`megapowers:finishing-a-development-branch`)
 
 4. **If Fix Doesn't Work**
    - STOP

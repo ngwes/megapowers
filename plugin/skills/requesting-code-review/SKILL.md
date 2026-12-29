@@ -54,8 +54,9 @@ If your human partner already chose level and models, don't ask again.
 - For full, dispatch the reviewers in parallel. Add to each prompt:
   "Review only this aspect: <aspect>. Other reviewers cover the rest."
 - For an implementation, the base is the **base branch named in the plan**,
-  not `main`: `git merge-base <base-branch> HEAD`. Otherwise the reviewer
-  also sees the PRs below this one in the stack.
+  not `main`: `git merge-base <base-branch> <head>`. Otherwise the reviewer
+  also sees the PRs below this one in the stack. The head is the branch your human
+  partner named, otherwise the current one. You don't have to be on it.
 - **No plan or no design**, as for a simple change or a branch written by hand:
   the base is the one your human partner names, otherwise the branch below in the
   stack (`gh stack view`), otherwise the repo's default branch. Ask for the

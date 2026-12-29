@@ -19,13 +19,21 @@ hundred decisions they never mention the way they would have made them.
 Before you reply, ask yourself: what do I know about what they want, and
 why?
 
+Take the first one that fits:
+
+- **It touches a contract used by other services** (API, event, message), a
+  database schema or its data, authentication, permissions or sensitive data, or a
+  new dependency or piece of infrastructure. However small or urgent, it needs a
+  design doc, even of a few lines. Say which one it touches, then follow the steps
+  below.
 - **Everything that matters is in the request** ("make the icon cornflower
   blue"). This is a quick, clear task, with no document. In a repo, ask
   which branch first (see Your First Message). Then do it, and say what you
   did.
 - **A new standalone thing that fits in one file** (a script, a
   one-off tool), where anything they left out has an obvious default.
-  In a repo, ask which branch first. Build it, and say what you built and which defaults you chose.
+  In a repo, ask which branch first. Build it, and say what you built and
+  which defaults you chose.
   They'll tell you what to change.
 - **Something non-trivial is missing.** Start the conversation.
 
@@ -43,16 +51,13 @@ Message).
 
 If the whole change fits in a message (the actual lines you'd add or
 edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes and for the branch. With both, make it, test-first
-where there's behavior to test. There's no design doc and no plan for a
+why this way, and ask for their yes and for the branch. With both, make it,
+test-first where there's behavior to test. There's no design doc and no plan for a
 change you showed whole. If they asked for a design document in so many
 words, write a short one, however small the change.
 
-That path is not open, however small the edit, when the change touches a
-contract used by other services (API, event, message), a database schema or
-its data, authentication, permissions or sensitive data, or a new dependency
-or piece of infrastructure. Say which one it touches and write a short design
-doc: a few lines are enough. Urgency doesn't change this.
+That path is not open for a change that touches a contract, data, permissions or
+the other things in the first point above.
 
 Your human partner's word wins over this process. If they ask to skip a step,
 say in one line what is being skipped, then do as they ask.
@@ -367,9 +372,9 @@ builder check.
 **Where it goes:** in a software repo,
 `docs/design/YYYY-MM-DD-<topic>-design.md`, on the design branch. Create that
 branch, the first of a new stack, with `gh stack init <design-branch>`, starting
-from the default branch. If you are on the branch of other work, the command
-fails: say which branch you are on and ask your human partner to switch to an
-up-to-date default branch. Never add a card to the stack of another one. If
+from the default branch. If you are on the branch of other work, don't run it yet:
+say which branch you are on and ask your human partner to switch to an up-to-date
+default branch. Never add a card to the stack of another one. If
 `gh stack` is missing, say so and ask. Commit the document by path
 so nothing else already staged goes in with it:
 `git add -- "<path>" && git commit -m "<message>" -- "<path>"`.

@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when the developer asks to do a card, or to implement, add, change or fix something, before anything else, and when implementing any task of a plan
+description: Use when the developer asks to do a card, or to implement, add, change or fix something in the code, before anything else, and for each task while a plan is running. To run a plan, use start-plan first
 ---
 
 # Test-Driven Development (TDD)
@@ -30,17 +30,38 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 
 ## Before the First Test
 
-Check two things when your human partner asks for a change directly. Skip them
-while you carry out an agreed plan or a fix they already agreed to.
+Check three things, in this order, when your human partner asks for a change
+directly. Skip them while you carry out an agreed plan or a fix they already agreed
+to.
 
-**1. Does it need a design document?** Every change does, unless it is trivial. It
+**1. Does it belong to the PR you are on?** It does when the current branch isn't
+the default one and the request adds to its work or corrects it. Then stay on this
+branch: no new branch, no question about it, no new design. Compare the request with
+the design document, if there is one:
+
+- It fits the design: write it, test first.
+- It changes or extends the design (a contract, a rule, an acceptance criterion):
+  say what changes, ask what is still open, and wait for their yes. Then update the
+  design document in this PR, together with the code.
+- The branch holds only the design document: no code goes here. Before the design is
+  approved, change the document. After, say that the change goes in the next PR.
+
+If it belongs here, skip the other two checks. If you can't tell, ask.
+
+**2. Does it need a design document?** Every change does, unless it is trivial. It
 is trivial when all of these are true:
 
 - there is one sensible way to do it;
-- the request already says everything about the behavior;
+- it leaves open no choice about behavior that your human partner would want to
+  make. A detail with an obvious default isn't one: take the default and say it;
 - it doesn't touch a contract used by other services (API, event, message), a
   database schema or its data, authentication, permissions or sensitive data, a new
   dependency or a new piece of infrastructure.
+
+An optional text field on an internal class is trivial. So is renaming a class
+everywhere. Renaming a field of an event isn't. Don't look for reasons to ask: a
+doubt the request doesn't raise, such as a maximum length nobody mentioned, doesn't
+make a change less trivial.
 
 Your human partner can also say that it is trivial, or that they don't want a
 document: then go on. If it touches something in the last point, tell them which,
@@ -50,12 +71,17 @@ If it isn't trivial, write no code: say why in a line or two, ask whether to sta
 the design, and end your turn. Never start it on your own: don't load
 megapowers:brainstorming and don't ask design questions until they say yes.
 
-**2. On which branch?** Never on `main`. If your human partner didn't name one, ask
-which type it is: the types listed in the repo's instructions (`AGENTS.md`,
-`CLAUDE.md`) if there is a list, otherwise `feature`, `bugfix` or `hotfix`. The name
-is yours, short and in English. Create the branch from the default one with
-`gh stack init <branch>`. If you are on the branch of other work, say so and ask
-them to switch to an up-to-date default branch first.
+**3. On which branch?** Never on `main`.
+
+- They named one that doesn't exist: create it, without asking.
+- They named one that exists and isn't the current one: ask them to switch.
+- They didn't name one: ask which type it is. Offer the types listed in the repo's
+  instructions (`AGENTS.md`, `CLAUDE.md`) if there is a list, otherwise `feature`,
+  `bugfix` or `hotfix`. The name is yours, short and in English.
+
+Create the branch from the default one with `gh stack init <branch>`. If you are on
+the branch of other work, say so and ask them to switch to an up-to-date default
+branch first.
 
 ## The Iron Law
 
@@ -313,6 +339,14 @@ Before marking work complete:
 - [ ] Edge cases and errors covered
 
 Can't check all boxes? You skipped TDD. Start over.
+
+## After the Last Test
+
+For a change asked for directly, the work isn't finished when the tests pass:
+
+1. Commit on its branch, with a message in English and no attribution trailer.
+2. Use megapowers:requesting-code-review to offer a review.
+3. Use megapowers:finishing-a-development-branch to ask how to publish it.
 
 ## When Stuck
 

@@ -202,9 +202,10 @@ You understand 1,2,3,6. Unclear on 4,5.
 
 ## Comments on a PR of the Stack
 
-1. **Be on the branch of that PR.** If you aren't, say which branch you are on and
-   ask your human partner to switch, with `gh stack checkout <branch>`. Then read
-   all the comments:
+1. **Check the branch** with `git branch --show-current`. If it isn't the branch of
+   that PR, stop here and end your turn: say which one you are on and ask your human
+   partner to run `gh stack checkout <branch>`. Don't switch yourself. On the right
+   branch, read all the comments:
    `gh pr view <number> --comments` and
    `gh api repos/{owner}/{repo}/pulls/<number>/comments`.
 2. **Check each one** against the code, the design document and the decisions listed
@@ -220,8 +221,9 @@ You understand 1,2,3,6. Unclear on 4,5.
 6. **Ask before you push.** With no PR above, `gh stack push` is enough. With others
    above, `gh stack rebase --no-trunk` and then `gh stack push` realign them: it
    rewrites those branches with a force push, so say which ones. Without it they
-   keep the old code. `--no-trunk` leaves the first PR as it was approved. Offer to
-   run the tests on each realigned branch: it means moving there and back.
+   keep the old code. `--no-trunk` leaves the first PR as it was approved. The
+   realigned branches need their tests run again: list them, and run the suite on each
+   one when your human partner switches to it.
 7. **Replies on GitHub** are published in your human partner's name: propose the
    text and post it once they agree.
 

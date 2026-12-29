@@ -104,8 +104,8 @@ gh pr edit <branch> --title "<title>" --body-file <path of the description>
   first: `gh stack init <design-branch> <this-branch>`, or only
   `gh stack init <this-branch>` when there is no design. Never list the default
   branch. A branch on top of an existing stack: ask your human partner to switch to
-  the topmost branch, then `gh stack add <this-branch>`. If the stack exists on GitHub but not here,
-  `gh stack checkout <stack-number>` first.
+  the topmost branch, then `gh stack add <this-branch>`. If the stack exists on
+  GitHub but not here, ask them to run `gh stack checkout <stack-number>` first.
 - `gh stack submit --auto` pushes the stack's branches and creates or updates
   their PRs. It touches every branch in the stack, not only this one: say so
   first. New PRs are created as drafts. When your human partner wants one ready
