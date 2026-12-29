@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use only when the developer asks for the implementation plan of an approved design. Never start it on your own after a design is written
+description: Use whenever the developer asks for an implementation plan, with or without a design, or says that a design is approved and wants to go on. Never start it on your own after a design is written
 ---
 
 # Writing Plans
@@ -32,9 +32,11 @@ already in the code stay as they are.
 
 ## Before You Write
 
-- **No design?** When your human partner asks for a plan and there is no design,
-  or they say none is needed, see [Without a design](#without-a-design). The
-  points below about the design don't apply.
+- **Is there a design for this work?** Look in `docs/design`, on the other
+  branches too (`git branch -a`): a design waiting for approval is only on its own
+  branch. If there is one, the points below apply. If there is none, or your human
+  partner says none is needed, see [Without a design](#without-a-design) and skip
+  the points about the design.
 - **The design PR must be approved.** Your human partner's word is enough, also
   in the form "it's fine, let's go on": don't look for the approval on GitHub and
   don't ask again. If they haven't said so, ask. For work that spans services, that means the design PRs of all the
@@ -70,7 +72,9 @@ and don't write a design on your own.
 - If the change touches a contract used by other services (API, event, message),
   a database schema or its data, authentication, permissions or sensitive data,
   or a new dependency or piece of infrastructure, say which one and recommend a
-  short design first. Your human partner decides.
+  short design first. Do the same when the request can be built in more than one
+  sensible way and the choice matters. Then wait: your human partner decides. If
+  they already said that no design is needed, name the risk in one line and go on.
 - In the header, **Spec** is `none`, followed by the request in a line or two and
   by what your human partner confirmed about it. Wherever this skill says "the
   spec", read that.
