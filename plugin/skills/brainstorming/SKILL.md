@@ -423,7 +423,9 @@ Design.
    human partner starts the next phase. Once the PR is published, "it's fine,
    let's go on" is enough: it declares the design approved and starts the plan.
    Say in one line that you take the approval from their word, then load
-   megapowers:writing-plans. Don't ask them to repeat it, and don't wait for an
+   megapowers:writing-plans. If they approve before you have done step 2, or their
+   message answers something the document leaves open, do step 2 first: put the
+   answer in the document and commit, because from then on the branch is frozen. Don't ask them to repeat it, and don't wait for an
    approval on GitHub: nobody can approve their own PR there.
 
 ## Red Flags

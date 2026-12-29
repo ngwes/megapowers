@@ -59,9 +59,10 @@ a list, otherwise `feature`, `bugfix` or `hotfix`. Then name it
 yours, short and in English.
 
 Also ask when the plan contradicts the spec or the code, when the design PR has
-not been declared approved, or when the plan's branch is `main` or `master`. A
-plan whose Spec is `none` has no design: don't ask for its approval, and read the
-request written there as the spec.
+not been declared approved, or when the plan's branch is `main` or `master`. If the
+plan says **Design approved:** yes, it is: don't ask again, and don't look for the
+approval on GitHub. A plan whose Spec is `none` has no design: don't ask for its
+approval, and read the request written there as the spec.
 
 Run `git status --porcelain`. If it lists files, show them and ask what to do before
 you start: they may be your human partner's work, or a task that was interrupted.

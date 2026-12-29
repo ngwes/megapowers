@@ -181,6 +181,9 @@ Then ask whether to go on. If they already asked for the fix, there is one sensi
 way and the branch is settled, report and go on without waiting. The branch:
 
 - **The bug is in the work of the PR you are on:** fix it here, without asking.
+- **It is in the work of another PR of this stack** (`gh stack view`, then
+  `git log --oneline <default branch>..HEAD -- <file>` shows which branch introduced
+  the code): say which one and ask them to switch to it before you fix it.
 - **Otherwise** it goes on its own branch, never on `main`. If they didn't name one,
   ask for the type: the ones listed in the repo's instructions (`AGENTS.md`,
   `CLAUDE.md`) if there is a list, otherwise `bugfix` or `hotfix`. If you are on the

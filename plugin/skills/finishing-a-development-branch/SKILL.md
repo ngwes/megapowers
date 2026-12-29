@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: Use when an implementation is complete and its tests pass, to decide with the developer how to publish the branch as part of a stack of PRs
+description: Use before every push and every PR - when an implementation is complete, when the developer says "publish it", when a PR that is already open gets new commits, and when the stack has to be realigned or conflicts with main - to decide with the developer how the stack of PRs goes out
 ---
 
 # Finishing a Development Branch
@@ -38,11 +38,19 @@ them: it stays in `.megapowers/`, ignored by git, and is never committed.
 
 ## 4. Ask how to proceed
 
-Write a short summary: branch and base branch, test result, decisions taken,
-findings left unfixed, problems noticed outside the task. One line each, and
-skip what is empty. Always say which decisions are in the ADR, or that there is
-none and why: your human partner can add or remove some before publishing. Then ask with the harness's question tool (`AskUserQuestion`,
-`ask_user`) if there is one, otherwise at the end of the message.
+Write a short summary, one line for each point:
+
+- **Review:** always, for a design document too. Either the level they chose, or "not
+  reviewed yet". In that case the only question of this message is whether they want a
+  review, none, light or full (megapowers:requesting-code-review): how to publish comes
+  after. If they told you to publish, that is their answer: "none".
+- **ADR:** always. Which decisions are in it, or that there is none and why: your human
+  partner can add or remove some before publishing.
+- Branch and base branch, test result, decisions taken, findings left unfixed, problems
+  noticed outside the task. Skip what is empty.
+
+Then ask with the harness's question tool (`AskUserQuestion`, `ask_user`) if there is
+one, otherwise at the end of the message.
 Make it a real tool call. Never write the tool's name or its JSON in the
 message: your human partner would see text, not a question.
 Check first that I can publish: `gh stack --version`, `gh auth status` and `git remote -v`. If
@@ -84,8 +92,10 @@ description. Look in `.megapowers/pr` for the ones already written and write the
 missing ones.
 
 If the PR of this branch already exists, keep its title. Start from its current
-description (`gh pr view <branch> --json body`), add only the new decisions, and show
-your human partner what you added.
+description (`gh pr view <branch> --json body`) and compare it with **every** commit of
+the branch (`git log <base branch>..<branch>`), not only with the work of this session.
+Add the decisions that are missing, correct what is no longer true, such as "no contract
+changes", and show your human partner what you changed.
 
 Save each description, without the title, in
 `.megapowers/pr/<branch name, with / written as ->.md`. The folder is ignored by
@@ -93,7 +103,10 @@ git, like the plans: if `.megapowers/.gitignore` is missing, create it with the
 single line `*`. For options 1 and 3, give your human partner the path and these
 commands with the real values filled in, the second one for each PR, then stop. If
 the branch isn't in a stack yet, put the `gh stack init` or `gh stack add` command
-of step 6 before them:
+of step 6 before them. If the branches above this one don't have its new commits
+(`gh stack view` shows them, `git merge-base --is-ancestor <this-branch> <branch above>`
+fails), say so, whatever the option, and put `gh stack rebase --no-trunk` before them:
+it rewrites those branches.
 
 ```bash
 gh stack submit --auto      # creates the PRs as drafts
@@ -131,6 +144,20 @@ Without `--no-trunk` it would also move the approved design branch onto the late
 
 The whole stack is merged together, once every PR in it is approved. Don't
 propose merging one PR earlier, not even the design. Your human partner merges.
+
+A conflict with the default branch blocks the whole stack, and GitHub doesn't show it on
+the upper PRs, because it compares each one with the PR below. Look for it whenever you
+publish, after `git fetch`:
+
+```bash
+git merge-tree --write-tree origin/<default branch> <topmost branch>    # lists the conflicts
+```
+
+If there are any, say which files and how you would solve each one, and ask before you do
+it. The whole stack moves onto the default branch with `gh stack rebase`, this time
+without `--no-trunk`, then `gh stack push`. It is the only case in which the design branch
+moves: its document stays as it was approved, but the force push can take away approvals
+already given. Run the full test suite on every branch before you push.
 
 ## Discarding work
 

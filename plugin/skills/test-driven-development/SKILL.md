@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when the developer asks to do a card, or to implement, add, change or fix something in the code, before anything else, and for each task while a plan is running. To run a plan use start-plan first, for a bug use systematic-debugging first
+description: Use whenever the developer asks for a change to the code or to what it does, even a tiny one - a card, a new feature, a different value, a rename, a refactoring, a fix - before you read or edit the code, and for each task while a plan is running. To run a plan use start-plan first, for a bug use systematic-debugging first
 ---
 
 # Test-Driven Development (TDD)
@@ -33,16 +33,42 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 Do this when your human partner asks for a change directly. Skip it while you carry
 out an agreed plan or a change they already agreed to.
 
-First run `git status --porcelain`. If it lists changes that aren't yours, show them
-and ask what to do before you touch anything.
+1. **Run `git status --porcelain`.** If it lists changes that aren't yours, show them
+   and ask what to do before you touch anything.
+2. **Find the PR that introduced what you are about to change.** Do it whenever the
+   current branch isn't the default one, before you open the code: a change goes in
+   that PR, not in the one you happen to be on. Run:
 
-Then find the case. If you can't tell which one it is, ask.
+   ```bash
+   gh stack view --short
+   git log --oneline <default branch>..HEAD -- <file>    # this branch and the ones below
+   git log --oneline HEAD..<topmost branch> -- <file>    # the ones above
+   ```
+
+   Then write the answer to your human partner, before you edit anything: "<what
+   changes> comes from `<branch>`; we are on `<branch>`." If it comes from **another
+   branch of the stack**, stop there and ask them to switch. If no branch of the stack
+   introduced it, it comes from the default branch: go on, the table below decides.
+
+3. **Find the case.** If you can't tell which one it is, ask.
 
 | What they ask for | Case |
 |---|---|
-| Something that adds to the work of the current branch, or corrects it. Not on the default branch, and not on a PR already merged (`gh pr view`) | A |
+| It changes, corrects or completes the work of the current branch. Not the default branch, and not a PR already merged (`gh pr view`) | A |
+| It changes or corrects something that another PR of this stack introduced, below or above | A, but on that branch: change nothing here, say which branch it is, ask them to switch to it, and end your turn |
 | The next PR of a design already approved | B |
 | Anything else | C |
+
+In every case:
+
+- **Your human partner switches between existing branches, never you.** Ask them to do
+  it, and don't offer to do it yourself.
+- **Never change a card.** It belongs to them. If it no longer matches, say so.
+- **Change only what the request needs.** If the code you have to touch contains a
+  `TODO`, a duplicate or something ugly, leave it as it is and mention it at the end,
+  even when cleaning it up would make your change nicer.
+- **Green tests are not the end.** Your last message offers a review and then asks how to
+  publish: see [After the Last Test](#after-the-last-test).
 
 ### Case A: the PR you are on
 
@@ -52,8 +78,10 @@ Then find the case. If you can't tell which one it is, ask.
   still open, and wait for their yes. Then update the design document in this PR,
   together with the code. If this PR has no document, ask whether they want one: it
   goes in this PR too.
-- The branch holds only a design document: no code goes here. Before the design is
-  approved, change the document. After, it is case B.
+- The branch holds only a design document: no code goes here. If the design isn't approved
+  yet, change the document. If it is, the branch is frozen, also for a change to the
+  design itself: say that it goes in the next PR, which updates the document together with
+  the code, and go to case B.
 
 ### Case B: the next PR of an approved design
 
@@ -70,16 +98,24 @@ Then find the case. If you can't tell which one it is, ask.
 ### Case C: new work
 
 - **Every change needs a design document, unless it is trivial.** If it isn't, write
-  no code: say why in a line or two, ask whether to start the design, and end your
-  turn. Never start it on your own: don't load megapowers:brainstorming and don't ask
-  design questions until they say yes.
+  no code, and end your turn with this message, filled in, all of it in the language they
+  use with you, and with nothing after it:
+
+  > <The card or the change> isn't trivial: <why, in a line or two>. Shall we start the
+  > design?
+
+  The choices to make, with their options and your preferences, come after their yes:
+  megapowers:brainstorming asks about them one at a time.
 - **Never work on `main`.** If they named a branch that doesn't exist, create it without
   asking. If they named none, ask which type it is: the types listed in the repo's
   instructions (`AGENTS.md`, `CLAUDE.md`) if there is a list, otherwise `feature`,
-  `bugfix` or `hotfix`. The name is yours, short and in English.
+  `bugfix` or `hotfix`. The rest of the name is yours: the code of the card, if there is
+  one, and a few words in English.
 - Create the branch from the default one with `gh stack init <branch>`. If you are on
   the branch of other work, or they named a branch that exists, ask them to switch
   first.
+- The design documents of work already merged record past decisions: don't update them,
+  not even when this change makes them outdated.
 
 If `gh stack` is missing, say so and ask.
 

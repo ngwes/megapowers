@@ -139,6 +139,9 @@ independently testable deliverable.
 argues from the spec, so the spec travels with it; executors read both.
 Without a design: `none`, then the request and what was confirmed about it]
 
+**Design approved:** [yes, once your human partner has said so; leave this line out
+without a design]
+
 **Branch:** [branch of this PR]
 
 **Base branch:** [branch of the PR below this one in the stack; without a
