@@ -190,7 +190,7 @@ Any other agent that reads `SKILL.md` files should work too: copy the folders in
 | **Subagents** | Without them there is no review after each task, and the final review is done by the same agent that wrote the code, so it is weaker | Choose the single agent mode, and ask for the final review in a new session |
 | **A different model for each role** | Some agents use the same model for everything | Choose the model of the session with the hardest part in mind |
 | **Publishing the PRs** | Some agents run commands without network access, so `gh` fails | Allow the command when asked, or publish yourself with `gh stack submit` |
-| **Scripts** | The subagent mode uses a few Bash scripts | On Windows you need Git Bash |
+| **Scripts** | The execution of a plan uses a few Bash scripts, with a single agent too | On Windows you need Git Bash |
 | **The repo's instructions** | Some agents don't read `AGENTS.md`: Gemini CLI, for example, looks for `GEMINI.md` | Put the same text in the file your agent reads |
 | **Superpowers on the same machine** | Only Claude Code and Copilot CLI read the file described [below](#using-it-together-with-superpowers). If you copied the skills by hand, two skills can also end up with the same name | Turn superpowers off with the command of your agent |
 
@@ -382,7 +382,7 @@ Every change has a design document, unless it is [trivial](#when-a-design-is-nee
 
 > **You:** Branch `feature/ORD-7-order-line-notes`. Add an optional `Notes` text to `OrderLine`, with a test.
 
-The agent writes the test and the code, then asks how to publish. If you don't name the branch, it asks for the type before it touches anything. If the change doesn't look trivial to it, it says why and asks whether to start a design. A stack can contain a single PR.
+The agent writes the test and the code, offers a review, then asks how to publish. If you don't name the branch, it asks for the type before it touches anything. If the change doesn't look trivial to it, it says why and asks whether to start a design. A stack can contain a single PR.
 
 ### A small change that touches a contract
 
@@ -442,7 +442,7 @@ Start a design in each repo, from the point of view of that service:
 
 > **You:** We found out that billing also needs the reason of the cancellation. Add it.
 
-The agent changes the design document **in the PR it is working on**, never in PR 1, so the new choice is approved together with the code that needs it. If the approved approach doesn't hold up at all, the work stops until there is a new one.
+The agent stays on the branch you are on, tells you what changes in the design and, after your yes, updates the document **in the PR it is working on**, never in PR 1, so the new choice is approved together with the code that needs it. If the approved approach doesn't hold up at all, the work stops until there is a new one.
 
 ### Comments from a reviewer
 
@@ -527,7 +527,7 @@ The agent applies these rules on its own. You don't need to know them to start, 
 **Always, unless the change is trivial.** You can say that it is trivial, or let the agent judge. For the agent a change is trivial when all of these are true:
 
 - there is one sensible way to do it;
-- the request already says everything about the behavior;
+- it leaves open no choice about behavior that you would want to make (for a detail with an obvious default, the agent takes the default and says it);
 - it doesn't touch a contract used by other services (API, event, message), a database schema or its data, authentication, permissions or sensitive data, a new dependency or a new piece of infrastructure.
 
 The number of lines doesn't count: renaming a class in fifty files can be trivial, renaming one field of an event isn't.
