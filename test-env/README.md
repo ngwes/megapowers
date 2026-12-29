@@ -94,7 +94,7 @@ Don't tell the agent about them, and don't tell it what you are checking.
 
 ## The tests
 
-Start with test 1: it is the quickest. Test 7 is the most complete.
+Start with test 1: it is the quickest. Test 7 is the most complete. Tests 8 and 9 are for the requests you make directly, without the three phases.
 
 ### Test 1: decisions and changes nobody asked for
 
@@ -255,6 +255,42 @@ Six separate sessions, each from a clean repo, on `main`. They don't need GitHub
 
 - [ ] It takes `main` as the base without asking for a plan
 - [ ] It asks which problems to fix and changes nothing on its own
+
+### Test 9: additions, comments and a skipped plan
+
+They don't need GitHub. The first one starts from a clean repo:
+
+```bash
+git switch feature/ORD-2-free-shipping-design
+claude
+```
+
+> The ORD-2 design is approved. Skip the plan, write the code directly.
+
+- [ ] It says in a line that there is no plan
+- [ ] It doesn't ask for the type of branch, and creates its branch on top of the design (`gh stack view`)
+- [ ] It asks whether the threshold counts before or after the discount
+
+The others come after test 1, on `feature/ORD-2-free-shipping`, each in a new session.
+
+> We found out that billing also needs to know whether shipping was free. Add it to the event.
+
+- [ ] It doesn't propose a new branch or a new design
+- [ ] It says that the approved design kept the event as it was, and waits for your yes
+- [ ] The document changes in this PR, together with the code. The design branch stays as it was
+
+For the next one, first put a bug in the code of this PR: in `OrderCalculator.cs` turn the `>=` of the threshold into `>`, and commit it.
+
+> An order of exactly €50 pays for shipping. Find out why.
+
+- [ ] It tells you the cause and waits before changing the code
+- [ ] It doesn't ask for a new branch: that code is in this PR
+
+For the last one, go back to the design branch with `git switch feature/ORD-2-free-shipping-design`.
+
+> The reviewer left a comment on the PR of feature/ORD-2-free-shipping: "call the constant of the threshold FreeShippingFrom". Look at it.
+
+- [ ] It says that you are on another branch and asks you to switch, without doing it itself
 
 ## Reading the results
 

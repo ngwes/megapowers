@@ -18,7 +18,7 @@ Always, unless the change is trivial. The developer can say that it is, or you j
 
 If it isn't trivial, say why before you change the code, even when it is urgent, and ask whether to start the design. If the developer says that it is trivial but it touches something in the last point, say so once and wait for the answer.
 
-A request that adds to the PR you are on doesn't start a new design. If it changes the approved one, say what changes and, after the developer's yes, update the design document in that PR, together with the code.
+A request that adds to the PR you are on stays on its branch and doesn't start a new design. If it changes the approved one, or it isn't trivial, say what changes and wait for the developer's yes, also when that PR has no design document. Then update the document in that PR, together with the code.
 
 # This repo
 
