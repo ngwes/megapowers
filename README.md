@@ -416,9 +416,17 @@ Urgency doesn't change the process: what counts is how complex the change is.
 
 For work that is clear but has several steps, such as a large mechanical change:
 
-> **You:** /writing-plans rename `OrderLine` to `OrderItem` everywhere, no design needed
+> **You:** Make a plan to rename `OrderLine` to `OrderItem` everywhere.
 
-The agent asks for the type of branch and writes the plan, with your request in place of the design. Then `/start-plan` runs it. If the change touches a contract, data, permissions or infrastructure, it recommends a short design first.
+You don't have to say that there is no design: the agent looks for one and tells you what it found.
+
+| What it finds | What it does |
+|---|---|
+| No design, and the work is clear | Asks for the type of branch and writes the plan, with your request in place of the design |
+| No design, and the change touches a contract, data, permissions or infrastructure, or there is an important choice to make | Says which, recommends a short design and waits for you |
+| A design you haven't declared approved | Asks whether it is approved |
+
+If you add "no design needed", it names the risk in one line, if there is one, and goes on. Then `/start-plan` runs the plan.
 
 ### A feature that spans several repos
 
