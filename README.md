@@ -155,7 +155,14 @@ copilot plugin update megapowers@megapowers
 
 1. Add `.megapowers/` to its `.gitignore`. The agent keeps its plans and working notes in that folder: they are useful only while you work, and in a PR they would be extra files for the reviewer to read. The decisions worth keeping are already in the design document, in the ADRs and in the PR description. The agent also hides the folder from git by itself when it writes the first plan, so this line is a safety net in case it forgets.
 2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It isn't required, but it covers the requests you make outside the skills.
-3. If someone in the team uses superpowers, [turn it off in this repo](#using-it-together-with-superpowers).
+3. If your branches use types other than `feature`, `bugfix` and `hotfix`, list them in `AGENTS.md` or `CLAUDE.md`. The agent then offers yours instead of the standard ones:
+
+   ```markdown
+   Branch types in this repo: `story`, `fix`, `chore`.
+   ```
+
+   If you copied the text of step 2, change the types in its line about branches too.
+4. If someone in the team uses superpowers, [turn it off in this repo](#using-it-together-with-superpowers).
 
 ## Other agents
 
@@ -597,7 +604,7 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 ### Names and language
 
 - **Language.** Talk to the agent in your language. Documents, plans, branches, commits and PRs are in English. Names in the code follow the repo.
-- **Branches** are named `<type>/<card>-<name>`, for example `feature/CARD-1-discount-design` and then `feature/CARD-1-discount-storage`. Without a card, `<type>/<name>`. You choose the type (`feature`, `bugfix`, `hotfix`), the agent chooses the name. If your repo uses other types, write them in its `AGENTS.md` and the agent offers those. It asks for the type once, at the start.
+- **Branches** are named `<type>/<card>-<name>`, for example `feature/CARD-1-discount-design` and then `feature/CARD-1-discount-storage`. Without a card, `<type>/<name>`. You choose the type (`feature`, `bugfix`, `hotfix`), the agent chooses the name. A repo can have [its own types](#prepare-each-repo). It asks for the type once, at the start.
 - **Plans** take the name of the branch: `feature-CARD-1-discount-storage.md`.
 - **No signature** of the agent in commits or PRs.
 
