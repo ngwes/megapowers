@@ -120,8 +120,9 @@ They can also be used on their own: see [Other use cases](#other-use-cases).
 You need:
 
 - Claude Code or GitHub Copilot CLI (for the others, see [Other agents](#other-agents));
-- [GitHub CLI](https://cli.github.com), logged in with `gh auth login`;
-- the extension for stacked PRs: `gh extension install github/gh-stack`.
+- [GitHub CLI](https://cli.github.com) 2.90 or later, logged in with `gh auth login`, and Git 2.36 or later;
+- the extension for stacked PRs: `gh extension install github/gh-stack`;
+- to publish the PRs, a repo on GitHub.
 
 **Claude Code**
 
@@ -252,7 +253,7 @@ Don't use `copilot plugin disable` for this: it turns the plugin off in every re
 
 ## End-to-end example
 
-This is the condensed version of a real run, with the names adapted to the [sample repo](test-env/sample-repo/main): a small order service that publishes an `OrderCreated` event read by billing and warehouse. The agent's messages are shortened. Where you see a command, plain words work too.
+This is the condensed version of a full test run on the [sample repo](test-env/sample-repo/main): a small order service that publishes an `OrderCreated` event read by billing and warehouse. The agent's messages are shortened. Where you see a command, plain words work too.
 
 Here **PR 1, PR 2 and PR 3** are the positions in the stack. On GitHub each PR has its own number, which will be different for you: `gh stack view` shows them.
 
@@ -343,7 +344,7 @@ For each task a subagent writes the failing test, then the code, and another one
 >
 > **You:** Only the first.
 
-Then it writes an ADR, because "orders are kept in memory" is a choice that someone will ask about in a year. It publishes PR 2 on top of PR 1, and the finding you left out is listed in the description.
+Then it writes an ADR, because "orders are kept in memory" is a choice that someone will ask about in a year. It asks whether the finding you left out should be mentioned in the description, and publishes PR 2 on top of PR 1.
 
 ### 5. PR 3
 
@@ -415,9 +416,9 @@ Urgency doesn't change the process: what counts is how complex the change is.
 
 For work that is clear but has several steps, such as a large mechanical change:
 
-> **You:** /writing-plans rename `Amount` to `Total` in all the internal classes, no design needed
+> **You:** /writing-plans rename `OrderLine` to `OrderItem` everywhere, no design needed
 
-The agent asks for the type of branch, writes the plan, and `/start-plan` runs it.
+The agent asks for the type of branch and writes the plan, with your request in place of the design. Then `/start-plan` runs it. If the change touches a contract, data, permissions or infrastructure, it recommends a short design first.
 
 ### A feature that spans several repos
 
@@ -453,7 +454,7 @@ The agent keeps a log of tasks and decisions in `.megapowers/sdd`. It starts aga
 
 > **You:** Review this branch against `main`, full.
 
-It works on any branch, even one written by hand. The reviewers only report: you choose what to fix.
+It works on any branch, even one written by hand. If there is no design, the agent asks for the acceptance criteria; without any, it skips that check and says so. The reviewers only report: you choose what to fix.
 
 ### Skipping a step
 
@@ -521,6 +522,8 @@ You judge. A simple card goes straight to the code. A card is **not simple**, ev
 - a new dependency or a new piece of infrastructure.
 
 If the code ends up changing the design of the system and there is no document, the card wasn't simple.
+
+If you start a design for a very small change, the agent may show you the change itself and ask for your yes, without writing a document. Say so if you want one anyway.
 
 ### What the design document contains
 
@@ -611,8 +614,8 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 ### What is kept and what isn't
 
 - **Versioned:** design documents in `docs/design`, ADRs in `docs/adr`.
-- **Not versioned:** `.megapowers`, on your machine only. `plans` holds the plans; `sdd` holds, for each plan, the decisions, the instructions to the subagents, the review reports and the test logs.
-- The decisions made during the work end up in the PR description.
+- **Not versioned:** `.megapowers`, on your machine only. `plans` holds the plans; `pr` the descriptions of the PRs; `sdd` holds, for each plan, the decisions, the instructions to the subagents, the review reports and the test logs.
+- The decisions made during the work end up in the PR description. If you publish the PR yourself, the agent leaves the text ready in `.megapowers/pr`.
 - The agent never deletes these files. After the merge you can delete them all.
 - If somebody takes over your work, send them the plan: they can't find it in the repo.
 
@@ -694,6 +697,7 @@ What changed from superpowers 7.1.0:
 - added `start-plan`;
 - rewrote `requesting-code-review` and `finishing-a-development-branch`;
 - adapted `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`;
+- added a stop before the fix to `systematic-debugging`, and how to handle the comments on a stacked PR to `receiving-code-review`;
 - in the others, almost only names and paths.
 
 ## Credits and license
