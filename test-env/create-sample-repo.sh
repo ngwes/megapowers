@@ -2,7 +2,7 @@
 # Builds the sample repo, with its git history, from the plain files in sample-repo/.
 # Usage: create-sample-repo.sh <sample-repo folder> <target folder>
 set -euo pipefail
-src=$1
+src=$(cd "$1" && pwd)
 dst=$2
 
 mkdir -p "$dst"

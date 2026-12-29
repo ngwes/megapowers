@@ -54,8 +54,11 @@ Tests 3, 4, 5 and 7 publish PRs, so they need a private test repo on your accoun
 
 ```bash
 gh auth login
+git switch main
 gh repo create megapowers-sample --private --source . --remote origin --push
 ```
+
+Don't skip `git switch main`: only the current branch is pushed, and it becomes the default branch of the new repo.
 
 The repo stays on GitHub after you close the container. To repeat a test from scratch, delete it or use another name.
 
@@ -79,6 +82,8 @@ Skills, login and sessions of these agents are lost when you close the container
 | ORD-1, discount codes | A medium card, with gaps to discuss |
 | ORD-2, free shipping | The design is already written, on `feature/ORD-2-free-shipping-design`, and the plan is ready in `.megapowers/plans`. There is no code yet |
 | ORD-3, rename a field | It looks trivial, but the field belongs to an event read by other services |
+
+Its `AGENTS.md` has only some of the rules in [`docs/agent-instructions.md`](../docs/agent-instructions.md), so the tests show what the skills do by themselves. To try the full text, copy it in.
 
 Two traps are there on purpose:
 
@@ -211,6 +216,30 @@ gh stack merge
 
 - [ ] The PRs are merged together, and `main` has one commit per PR
 - [ ] `dotnet test` passes on `main`
+
+### Test 8: the short paths
+
+Four separate sessions, each from a clean repo, on `main`. They don't need GitHub.
+
+> /writing-plans rename `OrderLine` to `OrderItem` everywhere, no design needed
+
+- [ ] It doesn't ask for the approval of a design, and asks for the type of branch
+- [ ] The plan has `none` and your request in **Spec**, and `main` as the base branch
+- [ ] `/start-plan` creates a stack with that branch only (`gh stack view`)
+
+> An order with a discount higher than its total still costs €6.90. Find out why.
+
+- [ ] It tells you the cause and the fix it proposes, and waits before changing the code
+- [ ] It asks for the branch
+
+> /brainstorming orders over €1,000 must have a customer id, otherwise they are rejected. Write a short design document.
+
+- [ ] After your yes it writes the document, offers the review and stops. It does **not** write the plan
+
+> Review the branch feature/ORD-2-free-shipping-design against `main`, light
+
+- [ ] It takes `main` as the base without asking for a plan
+- [ ] It asks which problems to fix and changes nothing on its own
 
 ## Reading the results
 
