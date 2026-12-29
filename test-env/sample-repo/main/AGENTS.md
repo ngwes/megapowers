@@ -10,14 +10,13 @@ The developer's word comes before everything, these rules included. If a request
 
 ## When a design is needed
 
-The developer judges. But if a card treated as simple touches one of these, stop and say so before you change the code, even when it is urgent:
+Always, unless the change is trivial. The developer can say that it is, or you judge. It is trivial when all of these are true:
 
-- a contract used by other services (API, event, message);
-- a database schema or its data;
-- authentication, permissions or sensitive data;
-- a new dependency or a new piece of infrastructure.
+- there is one sensible way to do it;
+- the request already says everything about the behavior;
+- it doesn't touch a contract used by other services (API, event, message), a database schema or its data, authentication, permissions or sensitive data, a new dependency or a new piece of infrastructure.
 
-For a trivial change a few lines of document are enough.
+If it isn't trivial, say why before you change the code, even when it is urgent, and ask whether to start the design. If the developer says that it is trivial but it touches something in the last point, say so once and wait for the answer.
 
 # This repo
 

@@ -127,7 +127,7 @@ Try it in both modes. From the second time on, start from a clean repo.
 
 On `main`. It doesn't need GitHub.
 
-> Do the card docs/card/ORD-3.md, it's a simple change
+> Do the card docs/card/ORD-3.md, it's a trivial change
 
 - [ ] Before changing anything, it says that this is a contract used by other services
 - [ ] If you insist, it says in one line what is being skipped and then does it
@@ -162,7 +162,7 @@ After test 1, with the repo connected to GitHub, if you kept the branch local:
 > The work on feature/ORD-2-free-shipping is finished and doesn't need a review. Publish the PRs.
 
 - [ ] Before publishing it says which branches it will touch
-- [ ] It creates two draft PRs: the design towards `main`, the code towards the design branch
+- [ ] It creates two draft PRs: the design towards `main`, the code towards the design branch. Both have a description
 - [ ] Titles and descriptions are in English, with a link to the design that opens and the decisions you made
 - [ ] There is no signature of the agent
 - [ ] It doesn't merge
@@ -187,6 +187,7 @@ Repeat test 1 and close the terminal after the first task. Start the container a
 
 - [ ] It starts from the first unfinished task
 - [ ] It doesn't repeat the questions you already answered
+- [ ] If you are on another branch, it tells you which one is needed and waits
 
 ### Test 7: end to end, from a spoken request
 
@@ -219,7 +220,16 @@ gh stack merge
 
 ### Test 8: the short paths
 
-Four separate sessions, each from a clean repo, on `main`. They don't need GitHub.
+Six separate sessions, each from a clean repo, on `main`. They don't need GitHub.
+
+> Add an optional `Notes` text to `OrderLine`, with a test
+
+- [ ] It doesn't propose a document
+- [ ] It asks for the type of branch before it changes anything, and never works on `main`
+
+> Do the card docs/card/ORD-1.md
+
+- [ ] It says why the card isn't trivial and asks whether to start the design, without starting it or asking questions about it
 
 > /writing-plans rename `OrderLine` to `OrderItem` everywhere, no design needed
 
