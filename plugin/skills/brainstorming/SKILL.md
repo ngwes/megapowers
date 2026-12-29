@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Use only when the developer asks to brainstorm or design a card or a feature. Never start it on your own
+description: Use only when the developer says in so many words that they want to brainstorm or design something. "Do this card" or "add this feature" is not such a request, however big the work is - use test-driven-development for those. Never start it on your own
 ---
 
 # Brainstorming
@@ -20,10 +20,12 @@ Before you reply, ask yourself: what do I know about what they want, and
 why?
 
 - **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
+  blue"). This is a quick, clear task, with no document. In a repo, ask
+  which branch first (see Your First Message). Then do it, and say what you
+  did.
 - **A new standalone thing that fits in one file** (a script, a
   one-off tool), where anything they left out has an obvious default.
-  Build it, and say what you built and which defaults you chose.
+  In a repo, ask which branch first. Build it, and say what you built and which defaults you chose.
   They'll tell you what to change.
 - **Something non-trivial is missing.** Start the conversation.
 
@@ -41,7 +43,7 @@ Message).
 
 If the whole change fits in a message (the actual lines you'd add or
 edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes. With their yes, make it, test-first
+why this way, and ask for their yes and for the branch. With both, make it, test-first
 where there's behavior to test. There's no design doc and no plan for a
 change you showed whole. If they asked for a design document in so many
 words, write a short one, however small the change.
@@ -139,8 +141,9 @@ brainstorming:
   significant how-it-gets-made choice (platform, language, medium) in
   one plain line, then do what they asked through the normal workflow.
 
-If the work will need a design document, also ask in this message which type of
-branch this is. Before you write the question, look for a list of branch types in
+If the work changes files in a repo, also ask in this message which type of
+branch this is, with or without a design document: nothing is ever changed on
+`main`. Before you write the question, look for a list of branch types in
 the repo's instructions (`AGENTS.md`, `CLAUDE.md`): if there is one, offer exactly
 those types and no others. Only if there is none, offer `feature`, `bugfix` or
 `hotfix`. If they gave you a card, say which
@@ -363,7 +366,10 @@ builder check.
 
 **Where it goes:** in a software repo,
 `docs/design/YYYY-MM-DD-<topic>-design.md`, on the design branch. Create that
-branch, the first of the stack, with `gh stack init <design-branch>`. If
+branch, the first of a new stack, with `gh stack init <design-branch>`, starting
+from the default branch. If you are on the branch of other work, the command
+fails: say which branch you are on and ask your human partner to switch to an
+up-to-date default branch. Never add a card to the stack of another one. If
 `gh stack` is missing, say so and ask. Commit the document by path
 so nothing else already staged goes in with it:
 `git add -- "<path>" && git commit -m "<message>" -- "<path>"`.

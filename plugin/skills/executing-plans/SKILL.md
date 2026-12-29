@@ -85,43 +85,8 @@ last tasks get the least of you.
 
 ## The Process
 
-```dot
-digraph process {
-    rankdir=TB;
-
-    subgraph cluster_per_task {
-        label="Per Task";
-        "task-start: brief + BASE; read the brief" [shape=box];
-        "Work the steps in order: TDD, run every verification, read every output" [shape=box];
-        "Step output matches plan's Expected?" [shape=diamond];
-        "Plan wrong? Ask. Code wrong? systematic-debugging" [shape=box];
-        "Commit as the plan's commit steps say" [shape=box];
-        "Completion contract met?" [shape=diamond];
-        "task-done: run tests, ledger the result; mark todo complete" [shape=box];
-    }
-
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" [shape=box];
-    "More tasks remain?" [shape=diamond];
-    "Offer the final review: none, light or full" [shape=box];
-    "Fix only the findings your human partner picks: RED→GREEN + green suite" [shape=box];
-    "Use megapowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
-
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
-    "Step output matches plan's Expected?" -> "Plan wrong? Ask. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Ask. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
-    "Commit as the plan's commit steps say" -> "Completion contract met?";
-    "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
-    "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
-    "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Offer the final review: none, light or full" [label="no"];
-    "Offer the final review: none, light or full" -> "Fix only the findings your human partner picks: RED→GREEN + green suite";
-    "Fix only the findings your human partner picks: RED→GREEN + green suite" -> "Use megapowers:finishing-a-development-branch";
-}
-```
+In order: Setup once, then the four steps of The Task Loop for each task, then the
+Final Review. At the end, megapowers:finishing-a-development-branch.
 
 ## Setup
 
@@ -130,11 +95,11 @@ approved design PR. If your human partner hasn't said so, ask. For work that
 spans services, that means the design PRs of all the repos involved. A plan whose
 Spec is `none` has no design: there is nothing to check.
 
-**Work on the branch of this PR.** Run `git branch --show-current`. On any
-branch other than `main` or `master`, stay there: it is the branch the stack
-knows, and a new one would drop the work out of the stack. Don't create or
-offer a worktree unless your human partner asks for one. On `main` or
-`master`, ask which branch to use before touching any file.
+**Work on the branch of this PR.** Run `git branch --show-current` and compare it
+with the plan's **Branch**. If they are the same, stay there: a new branch would
+drop the work out of the stack. If they aren't, stop before touching any file: say
+which branch you are on and which one the plan needs, and ask your human partner to
+switch. Don't create or offer a worktree unless they ask for one.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same

@@ -34,20 +34,20 @@ already in the code stay as they are.
 
 - **Is there a design for this work?** Look in `docs/design`, on the other
   branches too (`git branch -a`): a design waiting for approval is only on its own
-  branch. If there is one, the points below apply. If there is none, or your human
-  partner says none is needed, see [Without a design](#without-a-design) and skip
-  the points about the design.
+  branch. If there is none, or your human partner says none is needed, see
+  [Without a design](#without-a-design): there is no approval to ask for and no
+  list of PRs to follow. Everything else below applies to the request too, the
+  open choices and the requests that arrive together included.
 - **The design PR must be approved.** Your human partner's word is enough, also
   in the form "it's fine, let's go on": don't look for the approval on GitHub and
   don't ask again. If they haven't said so, ask. For work that spans services, that means the design PRs of all the
   repos involved.
 - **Read the code this PR starts from.** The design document and the code of the
   PRs below are on the branches of the stack, not on the default branch. If you
-  are not on the stack, as in a new session, find its branches with
-  `git branch -a`, move to one with `gh stack checkout <branch>`
-  (`git switch <branch>` if it isn't in a stack), and use `gh stack view` to see
-  the others. Then check out the topmost branch and read
-  there. If there are uncommitted changes, ask before you switch.
+  are on another branch, as in a new session, don't switch: find the topmost branch
+  of the stack with `git branch -a` and read from it with
+  `git ls-tree -r --name-only <branch>`, `git show <branch>:<path>` and
+  `git grep <text> <branch>`.
 - **One plan covers one PR of the stack** listed in the design. If they didn't
   say which, take the first one that has no code yet and say which you took. Ask
   only if you can't tell. Build and tests must pass with this PR alone, without the
@@ -66,15 +66,17 @@ already in the code stay as they are.
 
 ### Without a design
 
-Say in one line that there is no design, then go on. Don't ask for an approval
-and don't write a design on your own.
+Say in one line that there is no design. Don't ask for an approval and don't
+write a design on your own.
 
-- If the change touches a contract used by other services (API, event, message),
-  a database schema or its data, authentication, permissions or sensitive data,
-  or a new dependency or piece of infrastructure, say which one and recommend a
-  short design first. Do the same when the request can be built in more than one
-  sensible way and the choice matters. Then wait: your human partner decides. If
-  they already said that no design is needed, name the risk in one line and go on.
+- Every change needs a design document, unless it is trivial: there is one sensible
+  way to do it, the request says everything about the behavior, and it doesn't
+  touch a contract used by other services (API, event, message), a database schema
+  or its data, authentication, permissions or sensitive data, a new dependency or a
+  new piece of infrastructure. Many files can still be trivial, as in a rename.
+- If it isn't trivial, say why, recommend a design first, even a short one, and
+  wait: your human partner decides. If they already said that it is trivial or that
+  no design is needed, name the risk in one line and go on.
 - In the header, **Spec** is `none`, followed by the request in a line or two and
   by what your human partner confirmed about it. Wherever this skill says "the
   spec", read that.

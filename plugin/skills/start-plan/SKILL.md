@@ -29,7 +29,8 @@ Only reading, no announcements about what you will choose:
   (`.megapowers/sdd/<plan-basename>/progress.md`).
 
 If the ledger shows this plan already under way with the mode and answers
-recorded, don't ask those again: ask only what is new, or resume.
+recorded, don't ask those again: check the branch as in step 2, ask only what is
+new, or resume.
 
 ## 2. Look for what is not decided
 
@@ -60,8 +61,19 @@ yours, short and in English.
 Also ask when the plan contradicts the spec or the code, when the design PR has
 not been declared approved, or when the plan's branch is `main` or `master`. A
 plan whose Spec is `none` has no design: don't ask for its approval, and read the
-request written there as the spec. Don't ask
-about local details the repo's conventions settle.
+request written there as the spec.
+
+Check that you are on the right branch, also when you resume:
+
+- the plan's branch, if it already exists;
+- otherwise the topmost branch of its stack, where the new one goes;
+- otherwise, for a plan without a design, the repo's default branch.
+
+If you are on another one, say which it is and which one the plan needs, and ask
+your human partner to switch. You create new branches; moving between existing ones
+is theirs to do.
+
+Don't ask about local details the repo's conventions settle.
 
 ## 3. Ask, once
 
@@ -100,14 +112,13 @@ isn't English, fix the name now, in the plan's Branch field and in the plan's fi
 name, and tell your human partner in a line. Afterwards it is published and
 renaming it costs more.
 
-If the plan's branch doesn't exist yet, check out the topmost branch of the stack
-and create it there with `gh stack add <branch>`, so it belongs to the stack from
-the start. If the base branch isn't in a stack, run
+If the plan's branch doesn't exist yet, create it from the topmost branch of the
+stack with `gh stack add <branch>`, so it belongs to the stack from the start. If the base branch isn't in a stack, run
 `gh stack init <branches, bottom to top>` first. When the base is the repo's
 default branch, as in a plan without a design, start the stack with
 `gh stack init <branch>`, which creates the branch there. Never list the default
-branch in `gh stack init`: it would become a branch of the stack. If `gh stack` is missing, say so
-and ask.
+branch in `gh stack init`: it would become a branch of the stack. If `gh stack` is
+missing, say so and ask.
 
 Then tell your human partner, in a short message of its own, that the
 implementation has started: how many tasks there are, the mode, and when you will

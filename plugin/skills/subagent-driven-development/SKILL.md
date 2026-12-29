@@ -60,23 +60,11 @@ partner in the subagent's own words.
 
 ## When to Use
 
-```dot
-digraph when_to_use {
-    "Have implementation plan?" [shape=diamond];
-    "Tasks mostly independent?" [shape=diamond];
-    "Partner chose inline, or no subagent tool?" [shape=diamond];
-    "subagent-driven-development" [shape=box];
-    "executing-plans" [shape=box];
-    "Manual execution or brainstorm first" [shape=box];
-
-    "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
-    "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
-    "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
-    "Tasks mostly independent?" -> "executing-plans" [label="no - tightly coupled"];
-    "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
-    "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
-}
-```
+- You have a plan, your human partner chose subagents, and the tasks are mostly
+  independent of each other.
+- The tasks are tightly linked, your human partner chose a single agent, or there is
+  no subagent tool: use megapowers:executing-plans.
+- There is no plan: this skill doesn't apply. Say so and ask how to go on.
 
 **vs. Executing Plans (inline):**
 - Fresh subagent per task (no context pollution) instead of one context doing every task
@@ -86,43 +74,8 @@ digraph when_to_use {
 
 ## The Process
 
-```dot
-digraph process {
-    rankdir=TB;
-
-    subgraph cluster_per_task {
-        label="Per Task";
-        "Dispatch implementer subagent (./implementer-prompt.md)" [shape=box];
-        "Implementer asks questions?" [shape=diamond];
-        "Answer questions, provide context" [shape=box];
-        "Implementer implements, tests, commits, self-reviews" [shape=box];
-        "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" [shape=box];
-        "Spec ✅ and quality approved?" [shape=diamond];
-        "Fix loop: read references/fix-loop.md before every round" [shape=box];
-        "Append completion to ledger, mark todo complete" [shape=box];
-    }
-
-    "Setup: worktree, ledger check, read plan, pre-flight review" [shape=box];
-    "More tasks remain?" [shape=diamond];
-    "Offer final review and finish: read references/final-review.md" [shape=box];
-    "Use megapowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
-
-    "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer subagent (./implementer-prompt.md)";
-    "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer asks questions?";
-    "Implementer asks questions?" -> "Answer questions, provide context" [label="yes"];
-    "Answer questions, provide context" -> "Implementer implements, tests, commits, self-reviews";
-    "Implementer asks questions?" -> "Implementer implements, tests, commits, self-reviews" [label="no"];
-    "Implementer implements, tests, commits, self-reviews" -> "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)";
-    "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" -> "Spec ✅ and quality approved?";
-    "Spec ✅ and quality approved?" -> "Append completion to ledger, mark todo complete" [label="yes"];
-    "Spec ✅ and quality approved?" -> "Fix loop: read references/fix-loop.md before every round" [label="no"];
-    "Fix loop: read references/fix-loop.md before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or accepted by your human partner"];
-    "Append completion to ledger, mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
-    "More tasks remain?" -> "Offer final review and finish: read references/final-review.md" [label="no"];
-    "Offer final review and finish: read references/final-review.md" -> "Use megapowers:finishing-a-development-branch";
-}
-```
+In order: Setup once, then the five steps of The Task Loop for each task, then the
+Final Review. At the end, megapowers:finishing-a-development-branch.
 
 ## Setup
 
@@ -131,11 +84,11 @@ approved design PR. If your human partner hasn't said so, ask. For work that
 spans services, that means the design PRs of all the repos involved. A plan whose
 Spec is `none` has no design: there is nothing to check.
 
-**Work on the branch of this PR.** Run `git branch --show-current`. On any
-branch other than `main` or `master`, stay there: it is the branch the stack
-knows, and a new one would drop the work out of the stack. Don't create or
-offer a worktree unless your human partner asks for one. On `main` or
-`master`, ask which branch to use before touching any file.
+**Work on the branch of this PR.** Run `git branch --show-current` and compare it
+with the plan's **Branch**. If they are the same, stay there: a new branch would
+drop the work out of the stack. If they aren't, stop before touching any file: say
+which branch you are on and which one the plan needs, and ask your human partner to
+switch. Don't create or offer a worktree unless they ask for one.
 
 Conversation memory does not survive compaction. In real sessions,
 controllers that lost their place have re-dispatched entire completed task

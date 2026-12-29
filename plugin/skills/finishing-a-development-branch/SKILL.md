@@ -73,16 +73,23 @@ else.
   the plan.
 - Links must be full URLs, relative ones don't open:
   `https://github.com/<owner>/<repo>/blob/<commit>/<path>`, with the last commit
-  of this branch, so they still work after the merge.
+  of this branch, so they still work after the merge. If the repo has no remote yet,
+  leave `<owner>/<repo>` in the link and tell your human partner to complete it.
 - If any findings were left unfixed, list them for your human partner and let them
   choose what to report.
 
-Save the description, without the title, in
+`gh stack submit` opens a PR for every branch of the stack that has none: the
+design branch too, if it was kept local. Each of them needs its own title and
+description. Look in `.megapowers/pr` for the ones already written and write the
+missing ones.
+
+Save each description, without the title, in
 `.megapowers/pr/<branch name, with / written as ->.md`. The folder is ignored by
 git, like the plans: if `.megapowers/.gitignore` is missing, create it with the
 single line `*`. For options 1 and 3, give your human partner the path and these
-commands with the real values filled in, then stop. If the branch isn't in a stack
-yet, put the `gh stack init` or `gh stack add` command of step 6 before them:
+commands with the real values filled in, the second one for each PR, then stop. If
+the branch isn't in a stack yet, put the `gh stack init` or `gh stack add` command
+of step 6 before them:
 
 ```bash
 gh stack submit --auto      # creates the PRs as drafts
@@ -96,9 +103,8 @@ gh pr edit <branch> --title "<title>" --body-file <path of the description>
   it, and run it once they agree. A new stack from existing branches, bottom
   first: `gh stack init <design-branch> <this-branch>`, or only
   `gh stack init <this-branch>` when there is no design. Never list the default
-  branch. A branch on top of an
-  existing stack: check out the topmost branch, then
-  `gh stack add <this-branch>`. If the stack exists on GitHub but not here,
+  branch. A branch on top of an existing stack: ask your human partner to switch to
+  the topmost branch, then `gh stack add <this-branch>`. If the stack exists on GitHub but not here,
   `gh stack checkout <stack-number>` first.
 - `gh stack submit --auto` pushes the stack's branches and creates or updates
   their PRs. It touches every branch in the stack, not only this one: say so
@@ -111,9 +117,10 @@ gh pr edit <branch> --title "<title>" --body-file <path of the description>
   afterwards with `gh pr edit <branch> --title ... --body-file ...`, only on PRs
   created now.
 
-If the branch is out of line with the ones below, `gh stack rebase` followed
-by `gh stack push` realigns it. It rewrites the branches with a force push:
-ask first.
+If the branch is out of line with the ones below, `gh stack rebase --no-trunk`
+followed by `gh stack push` realigns it. It rewrites the branches with a force
+push: ask first. Without `--no-trunk` it would also move the approved design
+branch onto the latest `main`.
 
 ## Merging
 

@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Use when the developer asks to do a card, or to implement, add, change or fix something, before anything else, and when implementing any task of a plan
 ---
 
 # Test-Driven Development (TDD)
@@ -28,6 +28,35 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
+## Before the First Test
+
+Check two things when your human partner asks for a change directly. Skip them
+while you carry out an agreed plan or a fix they already agreed to.
+
+**1. Does it need a design document?** Every change does, unless it is trivial. It
+is trivial when all of these are true:
+
+- there is one sensible way to do it;
+- the request already says everything about the behavior;
+- it doesn't touch a contract used by other services (API, event, message), a
+  database schema or its data, authentication, permissions or sensitive data, a new
+  dependency or a new piece of infrastructure.
+
+Your human partner can also say that it is trivial, or that they don't want a
+document: then go on. If it touches something in the last point, tell them which,
+once, and wait for their answer.
+
+If it isn't trivial, write no code: say why in a line or two, ask whether to start
+the design, and end your turn. Never start it on your own: don't load
+megapowers:brainstorming and don't ask design questions until they say yes.
+
+**2. On which branch?** Never on `main`. If your human partner didn't name one, ask
+which type it is: the types listed in the repo's instructions (`AGENTS.md`,
+`CLAUDE.md`) if there is a list, otherwise `feature`, `bugfix` or `hotfix`. The name
+is yours, short and in English. Create the branch from the default one with
+`gh stack init <branch>`. If you are on the branch of other work, say so and ask
+them to switch to an up-to-date default branch first.
+
 ## The Iron Law
 
 ```
@@ -46,27 +75,7 @@ Implement fresh from tests. Period.
 
 ## Red-Green-Refactor
 
-```dot
-digraph tdd_cycle {
-    rankdir=LR;
-    red [label="RED\nWrite failing test", shape=box, style=filled, fillcolor="#ffcccc"];
-    verify_red [label="Verify fails\ncorrectly", shape=diamond];
-    green [label="GREEN\nMinimal code", shape=box, style=filled, fillcolor="#ccffcc"];
-    verify_green [label="Verify passes\nAll green", shape=diamond];
-    refactor [label="REFACTOR\nClean up", shape=box, style=filled, fillcolor="#ccccff"];
-    next [label="Next", shape=ellipse];
-
-    red -> verify_red;
-    verify_red -> green [label="yes"];
-    verify_red -> red [label="wrong\nfailure"];
-    green -> verify_green;
-    verify_green -> refactor [label="yes"];
-    verify_green -> green [label="no"];
-    refactor -> verify_green [label="stay\ngreen"];
-    verify_green -> next;
-    next -> red;
-}
-```
+The cycle: write a failing test, check that it fails for the right reason, write the minimal code, check that everything passes, clean up while it stays green. Then the next test.
 
 ### RED - Write Failing Test
 

@@ -172,13 +172,15 @@ product code. Tell them in a few lines:
 
 - the root cause and the evidence for it;
 - the fix you propose, and what it changes in behavior;
-- whether it touches a contract used by other services, a database schema or its
-  data, permissions or sensitive data, or a new dependency. If it does, recommend a
-  short design first.
+- whether the fix is trivial: one sensible way, no behavior left to decide, and no
+  contract used by other services, database schema or data, permissions or sensitive
+  data, new dependency or infrastructure touched. If it isn't, say why and recommend
+  a design first, even a short one.
 
 Then ask whether to go on and on which branch: the types listed in the repo's
 instructions (`AGENTS.md`, `CLAUDE.md`) if there is a list, otherwise `bugfix` or
-`hotfix`. Never fix on `main`. If they already asked for the fix and named the
+`hotfix`. Never fix on `main`. If you are on the branch of other work, ask them to
+switch to an up-to-date default branch. If they already asked for the fix and named the
 branch, and there is one sensible fix, report and go on without waiting.
 
 A failure that comes up while you carry out an agreed plan or task doesn't need
