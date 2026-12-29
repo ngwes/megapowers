@@ -396,7 +396,7 @@ One line of code can still break other services. The same goes for database sche
 
 > **You:** An order with a discount higher than its total still costs €6.90. Find out why.
 
-`systematic-debugging` starts on its own: it reproduces the problem, looks for the root cause and tells you before it touches the code. The fix comes with a test that fails without it, on a branch of type `bugfix`:
+`systematic-debugging` starts on its own: it reproduces the problem, looks for the root cause and tells you before it touches the code. The fix comes with a test that fails without it. If the bug is in the PR you are working on, the fix goes there. Otherwise it gets a branch of type `bugfix`:
 
 > **You:** Right, fix it. Branch `bugfix/ORD-8-discount-over-total`.
 
@@ -444,6 +444,8 @@ Start a design in each repo, from the point of view of that service:
 
 The agent stays on the branch you are on, tells you what changes in the design and, after your yes, updates the document **in the PR it is working on**, never in PR 1, so the new choice is approved together with the code that needs it. If the approved approach doesn't hold up at all, the work stops until there is a new one.
 
+The same goes for anything you add to the PR you are on. If that PR is already published, the agent also adds the new decision to its description, and asks before it realigns the PRs above.
+
 ### Comments from a reviewer
 
 Switch to the branch of that PR with `gh stack checkout feature/ORD-4-mark-order-shipped`, then:
@@ -472,7 +474,7 @@ It works on any branch, even one written by hand. If there is no design, the age
 >
 > **Agent:** We are skipping the plan, so there is no list of tasks to resume from if we get interrupted. I start.
 
-Your word overrides the process. The agent says in one line what is being skipped, then does it.
+Your word overrides the process. The agent says in one line what is being skipped, then does it. The code still goes in the next PR of the stack, on top of the design.
 
 ## Choices you will be asked to make
 
