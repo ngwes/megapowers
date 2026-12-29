@@ -396,7 +396,7 @@ One line of code can still break other services. The same goes for database sche
 
 > **You:** An order with a discount higher than its total still costs €6.90. Find out why.
 
-`systematic-debugging` starts on its own: it reproduces the problem, looks for the root cause and tells you before it touches the code. The fix comes with a test that fails without it. If the bug is in the PR you are working on, the fix goes there. Otherwise it gets a branch of type `bugfix`:
+`systematic-debugging` starts on its own: it reproduces the problem, looks for the root cause and tells you before it touches the code. The fix comes with a test that fails without it. If the bug is in a PR of the stack you are working on, the fix goes in that PR. Otherwise it gets a branch of type `bugfix`:
 
 > **You:** Right, fix it. Branch `bugfix/ORD-8-discount-over-total`.
 
@@ -444,7 +444,7 @@ Start a design in each repo, from the point of view of that service:
 
 The agent stays on the branch you are on, tells you what changes in the design and, after your yes, updates the document **in the PR it is working on**, never in PR 1, so the new choice is approved together with the code that needs it. If the approved approach doesn't hold up at all, the work stops until there is a new one.
 
-The same goes for anything you add to the PR you are on. If that PR is already published, the agent also adds the new decision to its description, and asks before it realigns the PRs above.
+The same goes for anything you add to the PR you are on. If that PR is already published, the agent also adds the new decision to its description, and asks before it realigns the PRs above. If what you ask changes the work of **another** PR of the stack, it tells you which one and asks you to switch to it.
 
 ### Comments from a reviewer
 
@@ -609,6 +609,7 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 | Publish branches and PRs | `gh stack submit` | The agent or you, as you choose |
 | Move to another branch of the stack | `gh stack checkout <branch>` | You |
 | Realign after a change lower down | `gh stack rebase --no-trunk`, then `gh stack push` | The agent, after asking you |
+| Solve a conflict with `main` | `gh stack rebase`, then `gh stack push` | The agent, after asking you |
 | Merge the whole stack in one operation | `gh stack merge` | You |
 
 - PR 1 contains only the design, and stays open until the whole stack is merged.
@@ -617,6 +618,7 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 - The review of a PR looks only at that PR, not at the ones below it.
 - **The agent creates new branches, you move between the existing ones.** If you are on the wrong one, it tells you which one is needed and waits. A new card starts from an up-to-date `main`, never from the branch of another card.
 - PRs are created as drafts, and the agent never merges.
+- **A conflict with `main` blocks the whole stack**, and GitHub doesn't show it on the upper PRs, because it compares each one with the PR below. The agent looks for it when it publishes. To solve it the whole stack moves onto the latest `main`, PR 1 included: its document doesn't change, but the repo may ask you to approve it again.
 - The merge happens once, when every PR is approved. The checks and approvals required by the repo apply to each PR.
 
 ### Names and language
