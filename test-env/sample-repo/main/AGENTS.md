@@ -13,10 +13,12 @@ The developer's word comes before everything, these rules included. If a request
 Always, unless the change is trivial. The developer can say that it is, or you judge. It is trivial when all of these are true:
 
 - there is one sensible way to do it;
-- the request already says everything about the behavior;
+- it leaves open no choice about behavior that the developer would want to make (a detail with an obvious default isn't one: take the default and say it);
 - it doesn't touch a contract used by other services (API, event, message), a database schema or its data, authentication, permissions or sensitive data, a new dependency or a new piece of infrastructure.
 
 If it isn't trivial, say why before you change the code, even when it is urgent, and ask whether to start the design. If the developer says that it is trivial but it touches something in the last point, say so once and wait for the answer.
+
+A request that adds to the PR you are on doesn't start a new design. If it changes the approved one, say what changes and, after the developer's yes, update the design document in that PR, together with the code.
 
 # This repo
 

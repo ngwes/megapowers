@@ -159,6 +159,11 @@ Then write "the design is approved, let's go on".
 
 After test 1, with the repo connected to GitHub, if you kept the branch local:
 
+```bash
+git switch feature/ORD-2-free-shipping
+claude
+```
+
 > The work on feature/ORD-2-free-shipping is finished and doesn't need a review. Publish the PRs.
 
 - [ ] Before publishing it says which branches it will touch
