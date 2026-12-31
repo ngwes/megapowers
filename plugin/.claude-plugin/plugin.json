@@ -1,7 +1,7 @@
 {
   "name": "megapowers",
   "version": "0.1.1",
-  "description": "Development process for coding agents: design, plan, execution and review. The developer always decides.",
+  "description": "Development process for coding agents: design, plan, execution and review. It starts only when the developer types /megapowers.",
   "author": {
     "name": "ngwes"
   },

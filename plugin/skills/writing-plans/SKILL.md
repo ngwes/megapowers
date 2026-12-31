@@ -1,9 +1,14 @@
 ---
 name: writing-plans
-description: Use whenever the developer asks for an implementation plan, with or without a design, or says that a design is approved and wants to go on. Never start it on your own after a design is written
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when they ask for an implementation plan, with or without a design, or say that a design is approved and want to go on. Never start it on your own after a design is written
 ---
 
 # Writing Plans
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

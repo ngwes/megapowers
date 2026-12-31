@@ -1,9 +1,14 @@
 ---
 name: using-git-worktrees
-description: Use only when the developer asks for a separate worktree to work in
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it only when they ask for a separate worktree to work in
 ---
 
 # Using Git Worktrees
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

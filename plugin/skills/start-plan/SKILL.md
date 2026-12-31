@@ -1,9 +1,14 @@
 ---
 name: start-plan
-description: Use whenever the developer asks to execute, implement, start or resume an implementation plan. Always the first skill for a plan, before executing-plans or subagent-driven-development
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when they ask to execute, implement, start or resume an implementation plan. Always the first skill for a plan, before executing-plans or subagent-driven-development
 ---
 
 # Start a Plan
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 Your human partner wants to leave you working alone for as long as possible.
 That works only if the decisions are settled first. Collect them all here, in
@@ -21,16 +26,23 @@ asking: your human partner set up this process and wants these questions.
 
 ## 1. Read
 
-Only reading, no announcements about what you will choose:
+**First of all, is this plan already under way?** Look for its ledger:
+
+```bash
+cat .megapowers/sdd/<plan file name, without .md>/progress.md
+```
+
+If the file exists, somebody has already started this plan. Every `Decision:` line is an
+answer your human partner gave: mode, models, open points. Don't ask it again, not even to
+confirm it. Tell them in two lines which tasks are done and which decisions you are
+keeping, check the uncommitted files and the branch as in step 2, and ask only what no
+line answers. If nothing is left to ask, resume without waiting.
+
+Then read, with no announcements about what you will choose:
 
 - the plan and its spec;
 - the current code of every file the plan modifies, and the types it uses;
-- the current branch, and the plan's ledger if there is one
-  (`.megapowers/sdd/<plan-basename>/progress.md`).
-
-If the ledger shows this plan already under way with the mode and answers
-recorded, don't ask those again: check the uncommitted files and the branch as in
-step 2, ask only what is new, or resume.
+- the current branch.
 
 ## 2. Look for what is not decided
 

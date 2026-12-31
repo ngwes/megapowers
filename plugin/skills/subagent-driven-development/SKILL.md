@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Use only after start-plan, when the developer has chosen to execute the plan with subagents
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Use it only after start-plan, when they have chosen to execute the plan with subagents
 ---
 
 # Subagent-Driven Development

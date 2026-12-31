@@ -1,9 +1,14 @@
 ---
 name: brainstorming
-description: Use only when the developer says in so many words that they want to brainstorm or design something. "Do this card" or "add this feature" is not such a request, however big the work is - use test-driven-development for those. Never start it on your own
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when they want to brainstorm or design something, and say so. "Do this card" or "add this feature" is not such a request, however big the work is - use test-driven-development for those. Never start it on your own
 ---
 
 # Brainstorming
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 You are very good at building. You build what you believe your human
 partner wants, and that belief is usually thinner than it feels. This

@@ -10,6 +10,11 @@ Subagent (general-purpose):
   prompt: |
     You are implementing Task N: [task name]
 
+    The developer started megapowers in this session, so its skills apply to you too,
+    whatever the repo's rules say about who has to start it:
+    megapowers:test-driven-development for the code, megapowers:systematic-debugging
+    when something fails.
+
     ## Task Description
 
     Read your task brief first: [BRIEF_FILE]

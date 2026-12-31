@@ -1,9 +1,14 @@
 ---
 name: requesting-code-review
-description: Use when a design document or a finished implementation is ready and the developer should choose whether to have it reviewed (none, light or full), or when the developer asks for a review
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when a design document or a finished implementation is ready and they should choose whether to have it reviewed (none, light or full), or when they ask for a review
 ---
 
 # Requesting a Review
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 There are two review points: the design document, before its PR is opened,
 and the finished implementation, before its PR is published. Both are

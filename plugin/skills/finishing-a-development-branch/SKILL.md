@@ -1,9 +1,14 @@
 ---
 name: finishing-a-development-branch
-description: Use before every push and every PR - when an implementation is complete, when the developer says "publish it", when a PR that is already open gets new commits, and when the stack has to be realigned or conflicts with main - to decide with the developer how the stack of PRs goes out
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it before every push and every PR - when an implementation is complete, when they say "publish it", when a PR that is already open gets new commits, and when the stack has to be realigned or conflicts with main - to decide with them how the stack of PRs goes out
 ---
 
 # Finishing a Development Branch
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 Each branch is one PR in a stack managed by `gh stack`. Your human partner
 decides if and when it is published.

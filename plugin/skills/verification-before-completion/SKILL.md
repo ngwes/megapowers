@@ -1,9 +1,14 @@
 ---
 name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when you are about to say that work is complete, fixed or passing, before committing or creating PRs. Run the check and read its output first
 ---
 
 # Verification Before Completion
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

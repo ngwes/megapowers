@@ -1,9 +1,14 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it for any bug, test failure or unexpected behavior, before proposing fixes
 ---
 
 # Systematic Debugging
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

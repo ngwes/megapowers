@@ -1,9 +1,14 @@
 ---
 name: receiving-code-review
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it when code review feedback arrives, before implementing any of it. It asks for technical verification, not agreement or blind implementation
 ---
 
 # Code Review Reception
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

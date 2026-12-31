@@ -1,9 +1,14 @@
 ---
 name: test-driven-development
-description: Use whenever the developer asks for a change to the code or to what it does, even a tiny one - a card, a new feature, a different value, a rename, a refactoring, a fix - before you read or edit the code, and for each task while a plan is running. To run a plan use start-plan first, for a bug use systematic-debugging first
+description: Only when the developer has started megapowers in this session, with /megapowers, with one of its commands or by name. Then use it whenever they ask for a change to the code or to what it does, even a tiny one - a card, a new feature, a different value, a rename, a refactoring, a fix - before you read or edit the code, and for each task while a plan is running. To run a plan use start-plan first, for a bug use systematic-debugging first
 ---
 
 # Test-Driven Development (TDD)
+
+**Is megapowers active?** Only if your human partner started it in this session, with
+`/megapowers`, with one of its commands or by name, or if an agent that is using it
+dispatched you. If not, stop reading here: don't apply this skill, and do what they asked
+the way they asked, within the rules of the repo.
 
 ## Overview
 

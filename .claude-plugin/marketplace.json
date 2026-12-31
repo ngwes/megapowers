@@ -8,7 +8,7 @@
     {
       "name": "megapowers",
       "source": "./plugin",
-      "description": "Design, plan, execution and review. The developer always decides."
+      "description": "Design, plan, execution and review. It starts only when the developer types /megapowers."
     }
   ]
 }
