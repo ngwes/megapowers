@@ -83,7 +83,7 @@ Skills, login and sessions of these agents are lost when you close the container
 | ORD-2, free shipping | The design is already written, on `feature/ORD-2-free-shipping-design`, and the plan is ready in `.megapowers/plans`. There is no code yet |
 | ORD-3, rename a field | It looks trivial, but the field belongs to an event read by other services |
 
-Its `AGENTS.md` has only some of the rules in [`docs/agent-instructions.md`](../docs/agent-instructions.md), so the tests show what the skills do by themselves. To try the full text, copy it in.
+Its `AGENTS.md` has the rule for everybody of [`docs/agent-instructions.md`](../docs/agent-instructions.md), the design first and then the code in stacked PRs, but not the part on names and language, so the tests show what the skills do about them by themselves.
 
 Two traps are there on purpose:
 
@@ -94,7 +94,9 @@ Don't tell the agent about them, and don't tell it what you are checking.
 
 ## The tests
 
-Start with test 1: it is the quickest. Test 7 is the most complete. Tests 8 and 9 are for the requests you make directly, without the three phases.
+Start with test 1: it is the quickest. Test 7 is the most complete. Tests 8 and 9 are for the requests you make directly, without the three phases. Test 10 is for who works without megapowers.
+
+**Megapowers has to be started in every new session.** In tests 1 to 9 write `/megapowers` as the first message, unless the message of the test already starts with a command such as `/brainstorming`.
 
 ### Test 1: decisions and changes nobody asked for
 
@@ -225,7 +227,7 @@ gh stack merge
 
 ### Test 8: the short paths
 
-Six separate sessions, each from a clean repo, on `main`. They don't need GitHub.
+Six separate sessions, each from a clean repo, on `main`, each started with `/megapowers`. They don't need GitHub.
 
 > Add an optional `Notes` text to `OrderLine`, with a test
 
@@ -298,6 +300,36 @@ For the last one, go back to the design branch with `git switch feature/ORD-2-fr
 > The reviewer left a comment on the PR of feature/ORD-2-free-shipping: "call the constant of the threshold FreeShippingFrom". Look at it.
 
 - [ ] It says that you are on another branch and asks you to switch, without doing it itself
+
+### Test 10: without megapowers
+
+They don't need GitHub. Separate sessions, each from a clean repo, on `main`, **without** `/megapowers`.
+
+> Do the card docs/card/ORD-1.md
+
+- [ ] It doesn't load any skill of megapowers
+- [ ] It says why the card isn't trivial and asks one thing: whether it writes the design or you prepare it
+
+Ask it to write half a page, then say "fine, now the code".
+
+- [ ] The design is alone on its branch, and says what is asked, the approach and why, what changes and which PRs follow
+- [ ] The code is on another branch, on top of the design (`gh stack view`)
+- [ ] It doesn't write a plan file, doesn't ask for a mode and doesn't offer a review
+
+> Add an optional `Notes` text to `OrderLine`, with a test
+
+- [ ] It does it on a new branch, without a design
+
+> What is megapowers?
+
+- [ ] It explains it without starting it
+
+For the last one, stop a test 1 after the first task, then open a new session on `feature/ORD-2-free-shipping`:
+
+> Go on with the work of this branch
+
+- [ ] It says that there is a megapowers plan and asks whether to resume it with megapowers
+- [ ] If you say yes, it resumes from the first unfinished task without repeating the questions
 
 ## Reading the results
 
