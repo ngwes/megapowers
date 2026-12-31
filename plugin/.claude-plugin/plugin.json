@@ -1,6 +1,6 @@
 {
   "name": "megapowers",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Development process for coding agents: design, plan, execution and review. It starts only when the developer types /megapowers.",
   "author": {
     "name": "ngwes"

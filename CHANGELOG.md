@@ -1,3 +1,15 @@
+## [1.0.0](https://github.com/ngwes/megapowers/compare/v0.1.1...v1.0.0) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* the skills no longer start on their own. Type /megapowers in each
+  session, or start with one of the commands, and copy the new text of
+  docs/agent-instructions.md into the AGENTS.md of your repos.
+
+### Features
+
+* start megapowers only when the developer asks for it ([657ea88](https://github.com/ngwes/megapowers/commit/657ea886b687509caf7884d8f7289941fa95c1d7))
+
 ## [0.1.1](https://github.com/ngwes/megapowers/compare/v0.1.0...v0.1.1) (2026-12-29)
 
 ### Bug Fixes
