@@ -1,6 +1,6 @@
 # megapowers
 
-A development process for teams that work with coding agents, packaged as a plugin for **Claude Code** and **GitHub Copilot CLI**. It also works with [other agents](#other-agents) that can read skills.
+A development process for teams that work with coding agents, packaged as a plugin for **Claude Code** and **GitHub Copilot CLI**. It also works with [other agents](#other-agents) that can read skills. It is a fork of superpowers: [here is why](#why-a-fork).
 
 The idea fits in five lines:
 
@@ -10,34 +10,7 @@ The idea fits in five lines:
 - **It is a choice.** Each developer decides whether to use it. Whoever works in [another way](#working-another-way) follows one rule only: a PR with the design first, then the code in stacked PRs.
 - **One command, then plain words.** You start it with `/megapowers`. After that you just [say what you want](#one-command-then-plain-words).
 
-**Contents:** [The name](#the-name) · [Why a fork](#why-a-fork) · [How it works](#how-it-works) · [What it is made of](#what-it-is-made-of) · [Install](#install) · [Other agents](#other-agents) · [Together with superpowers](#using-it-together-with-superpowers) · [Quick start](#quick-start) · [End-to-end example](#end-to-end-example) · [Other use cases](#other-use-cases) · [Choices you will be asked to make](#choices-you-will-be-asked-to-make) · [The rules in detail](#the-rules-in-detail) · [Troubleshooting](#troubleshooting) · [What is tested](#what-is-tested) · [Contributing](#contributing) · [Maintaining your own fork](#maintaining-your-own-fork) · [Credits and license](#credits-and-license)
-
-## The name
-
-It is a nod to [superpowers](https://github.com/obra/superpowers) by Jesse Vincent, the plugin megapowers is a fork of. Superpowers gives an agent the habits of a good engineer: think before building, write the test first, look for the root cause, have the work reviewed. Megapowers keeps those habits and builds a **team** process on top of them, with approved designs, stacked PRs and decisions that stay with the developer.
-
-## Why a fork
-
-Superpowers works well for one developer who hands a job to an agent and looks at the result. A team has another need: the choices must be seen, and approved, by people who weren't in that conversation. On that point the two processes pull in opposite directions.
-
-| | superpowers 7.1.0 | megapowers |
-|---|---|---|
-| **Who starts it** | The agent, on its own, whenever a skill might apply | The developer, with a command. Then the developer starts each phase |
-| **After the design** | You approve it in the chat and the agent goes on to the plan | It becomes a PR of its own. No code until the approver of the repo has agreed |
-| **A doubt during the work** | The agent decides, writes down its choice and goes on: "Rulings, not stalls" | The agent asks the developer. To avoid interruptions, the questions are collected before it starts |
-| **Reviews by the agent** | Part of the process | Optional: the developer chooses none, light or full, and what to fix |
-| **The result** | A local merge or one PR | A stack of small PRs, merged together |
-| **Decisions made during the work** | Listed in the final message of the session | In the PR description, and in an ADR when they are architectural |
-
-Neither is wrong. Letting the agent decide is faster when one person answers for everything. When others have to review the work, it means that they discover the technical choices while reading the code, when changing them is expensive.
-
-**Why not just add these rules on top of superpowers?** With the rules in `AGENTS.md` and the original skills installed, the agent receives two sets of instructions that contradict each other: "stop and wait for the approval" and "go on to the plan". Which one it follows can change from one session to the next. The rules have to be inside the skills, at the point where the agent needs them.
-
-**Why not depend on it?** An update of superpowers could change the process without warning. With a fork, what to take and when is a choice.
-
-**What it costs.** Improvements to superpowers don't arrive on their own, and somebody has to maintain the fork: see [Maintaining your own fork](#maintaining-your-own-fork).
-
-The two can stay installed on the same machine: see [Using it together with superpowers](#using-it-together-with-superpowers).
+**Contents:** [How it works](#how-it-works) · [What it is made of](#what-it-is-made-of) · [Install](#install) · [Quick start](#quick-start) · [End-to-end example](#end-to-end-example) · [Other use cases](#other-use-cases) · [Choices you will be asked to make](#choices-you-will-be-asked-to-make) · [The rules in detail](#the-rules-in-detail) · [Other agents](#other-agents) · [Why a fork](#why-a-fork) · [Together with superpowers](#using-it-together-with-superpowers) · [Troubleshooting](#troubleshooting) · [What is tested](#what-is-tested) · [Contributing](#contributing) · [Maintaining your own fork](#maintaining-your-own-fork) · [Credits and license](#credits-and-license)
 
 ## How it works
 
@@ -74,15 +47,7 @@ The agent never starts megapowers on its own. Until you do, it works as if the p
 - say it in words: "use megapowers for this card";
 - type the command of a phase, such as `/brainstorming` or `/start-plan`.
 
-From then on, and until the session ends, you can ask in your own words and in your own language. The agent loads the right skill:
-
-| Phase | For example |
-|---|---|
-| Design | "Let's design this card: docs/card/ORD-1.md" |
-| Plan | "The design is approved, let's go on" |
-| Execution | "Run the plan" |
-
-When a phase is finished you can also just say "let's go on": the agent should understand from the conversation which phase comes next. If it doesn't, name the phase.
+From then on, and until the session ends, ask in your own words and in your own language: the agent loads the right skill. When a phase is finished, "let's go on" is usually enough. If the agent doesn't understand which phase comes next, name it.
 
 To stop, say so: "go on without megapowers". **A new session starts without it**, so start it again when you come back to the work. If the branch has a megapowers plan, and the repo has the [working rules](#prepare-each-repo) in its `AGENTS.md`, the agent asks you whether to resume it.
 
@@ -105,9 +70,9 @@ For example, without starting megapowers:
 >
 > **You:** Write it, half a page.
 
-Then the code goes in the next PR. There is no plan to approve, no mode to choose and no review to accept or refuse: you lead the work as you like.
+Then the code goes in the next PR. There is no plan file, no mode to choose and no review to accept or refuse: you lead the work as you like.
 
-An agent reads `AGENTS.md`, a person can forget it. The last check is the reviewer's: no code without its design below.
+The rule isn't a lock. A person can forget it, and if a developer insists on going without a design, the agent says so and obeys. The last check is the reviewer's: no code without its design below.
 
 ## What it is made of
 
@@ -157,7 +122,7 @@ They can also be used on their own: see [Other use cases](#other-use-cases).
 You need:
 
 - Claude Code or GitHub Copilot CLI (for the others, see [Other agents](#other-agents));
-- [GitHub CLI](https://cli.github.com) 2.90 or later, logged in with `gh auth login`, and Git 2.36 or later;
+- [GitHub CLI](https://cli.github.com) 2.0 or later, logged in with `gh auth login`, and Git 2.38 or later;
 - the extension for stacked PRs: `gh extension install github/gh-stack`;
 - to publish the PRs, a repo on GitHub.
 
@@ -168,13 +133,6 @@ claude plugin marketplace add ngwes/megapowers
 claude plugin install megapowers@megapowers
 ```
 
-To update:
-
-```bash
-claude plugin marketplace update megapowers
-claude plugin update megapowers@megapowers
-```
-
 **GitHub Copilot CLI**
 
 ```bash
@@ -182,16 +140,27 @@ copilot plugin marketplace add ngwes/megapowers
 copilot plugin install megapowers@megapowers
 ```
 
-To update:
+Then [prepare each repo](#prepare-each-repo).
+
+### Update
+
+With Copilot CLI, write `copilot` in place of `claude`:
 
 ```bash
-copilot plugin marketplace update megapowers
-copilot plugin update megapowers@megapowers
+claude plugin marketplace update megapowers
+claude plugin update megapowers@megapowers
 ```
+
+Then open a new session. What changed is in the [changelog](CHANGELOG.md).
+
+**If you come from a 0.x version,** two things are different:
+
+- the skills no longer start on their own: type `/megapowers` in each session, or start with one of the commands;
+- the text for `AGENTS.md` is new: copy it again into each repo, as in step 2 below.
 
 ### Prepare each repo
 
-1. Add `.megapowers/` to its `.gitignore`. The agent keeps its plans and working notes in that folder: they are useful only while you work, and in a PR they would be extra files for the reviewer to read. The decisions worth keeping are already in the design document, in the ADRs and in the PR description. The agent also hides the folder from git by itself when it writes the first plan, so this line is a safety net in case it forgets.
+1. Add `.megapowers/` to its `.gitignore`. The agent keeps its plans and working notes there: they are useful only while you work, and in a PR they would be extra files for the reviewer to read. The agent also hides the folder from git by itself, so this line is a safety net in case it forgets.
 2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It holds the rule for everybody: the design first, then the code in stacked PRs. Without it, only those who start megapowers follow it.
 3. If your branches use types other than `feature`, `bugfix` and `hotfix`, list them in `AGENTS.md` or `CLAUDE.md`. The agent then offers yours instead of the standard ones:
 
@@ -201,83 +170,6 @@ copilot plugin update megapowers@megapowers
 
    If you copied the text of step 2, change the types in its line about branches too.
 4. If you also use superpowers, see [how to keep both](#using-it-together-with-superpowers).
-
-## Other agents
-
-**The whole process is tested on Claude Code.** The other agents support megapowers in the same way: the skills are plain text files in the open [Agent Skills](https://agentskills.io) format, each agent loads the same ones, and none of them needs a feature that only Claude Code has. The table says what has been checked on each one.
-
-| Agent | How to install it | Checked |
-|---|---|---|
-| **Claude Code** | See [Install](#install) | The full process, from design to merge |
-| **GitHub Copilot CLI** | See [Install](#install) | It installs and finds the skills |
-| **Codex CLI** | `codex plugin marketplace add ngwes/megapowers`<br/>`codex plugin add megapowers@megapowers` | It installs and finds the skills |
-| **Gemini CLI** | Clone this repo, then `gemini skills install <clone>/plugin/skills` | It installs and finds the skills |
-| **OpenCode** | Copy the folders in `plugin/skills` to `~/.agents/skills`, or to `.agents/skills` in your repo | It finds the skills |
-| **Copilot in VS Code** | Install it with Copilot CLI: according to the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/agent-plugins), it finds those plugins by itself | Not checked |
-
-Any other agent that reads `SKILL.md` files should work too: copy the folders in `plugin/skills` to the place where it looks for skills.
-
-### What might not work
-
-| What | What happens | What to do |
-|---|---|---|
-| **Starting it** | Not every agent turns skills into `/` commands | Ask in words: "use megapowers", then say what you want |
-| **The question window** | Some agents don't have one | Nothing: the skills tell the agent to ask in the chat and wait |
-| **Questions skipped** | Some autonomous modes tell the model to decide without asking. The skills say that these questions must be asked anyway, but the model may not listen | Turn that mode off until the questions have been answered |
-| **Subagents** | Without them there is no review after each task, and the final review is done by the same agent that wrote the code, so it is weaker | Choose the single agent mode, and ask for the final review in a new session |
-| **A different model for each role** | Some agents use the same model for everything | Choose the model of the session with the hardest part in mind |
-| **Publishing the PRs** | Some agents run commands without network access, so `gh` fails | Allow the command when asked, or publish yourself with `gh stack submit` |
-| **Scripts** | The execution of a plan uses a few Bash scripts, with a single agent too | On Windows you need Git Bash |
-| **The repo's instructions** | Some agents don't read `AGENTS.md`: Gemini CLI, for example, looks for `GEMINI.md` | Put the same text in the file your agent reads |
-| **Superpowers on the same machine** | Only Claude Code and Copilot CLI read the file described [below](#using-it-together-with-superpowers). If you copied the skills by hand, two skills can also end up with the same name | Turn superpowers off with the command of your agent |
-
-The **model** matters more than the agent: small, fast models follow the rules less, whichever tool they run in.
-
-If you use one of these agents, run [test 1](test-env/README.md#test-1-decisions-and-changes-nobody-asked-for) first and write down what goes wrong. It takes a few minutes and shows most of the problems above.
-
-## Using it together with superpowers
-
-You can keep both installed, and superpowers can be somebody's [other way of working](#working-another-way) in the same repo. But whoever uses megapowers in a repo should turn superpowers off there **for themselves**: everywhere else it keeps working as before.
-
-**Why it is needed.** Skills with the same name are not the problem: both tools tell them apart by the name of the plugin, as in `megapowers:brainstorming` and `superpowers:brainstorming`. The problem is that superpowers tells the agent to start its skills on its own, before any answer. With both turned on, the agent can follow superpowers also after you have started megapowers.
-
-**1. Find the id of your superpowers.** It ends with the marketplace it was installed from:
-
-```bash
-claude plugin list     # or: copilot plugin list
-```
-
-**2. Turn it off in the repo.** Create `.claude/settings.local.json` in the root of the repo, or add these lines to it if it exists:
-
-```json
-{
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": false,
-    "superpowers@superpowers-marketplace": false
-  }
-}
-```
-
-These are the two most common ids. If yours is different, add it. An id that isn't installed does no harm.
-
-With Claude Code you can also let a command write the file. Run it from the root of the repo:
-
-```bash
-claude plugin disable superpowers@claude-plugins-official --scope local
-```
-
-**3. Choose who it applies to.**
-
-| You want it for | File | Commit it? |
-|---|---|---|
-| Only yourself | `.claude/settings.local.json` | No |
-| The whole team, if nobody uses superpowers in this repo | `.claude/settings.json` | Yes |
-
-**4. Check.** Open a new session, or run the command of step 1 again inside the repo: superpowers must be shown as `disabled`. Copilot CLI reads the file only after you have trusted the folder, which it asks the first time you open it.
-
-To turn superpowers on again in that repo, remove the lines.
-
-Don't use `copilot plugin disable` for this: it turns the plugin off in every repo.
 
 ## Quick start
 
@@ -335,9 +227,9 @@ Before publishing, the agent:
 - offers a **review of the document** (none, light or full) and lets you choose what to fix;
 - lists **the choices it made on its own** that change behavior, for example: "if publishing the event fails, the order stays as it was and the customer can try again". You confirm or correct them.
 
-> **Agent:** How do we publish? *I publish it now / You publish it / Keep it local*
+> **Agent:** How do we publish? *You publish it / I publish it now / Keep it local*
 >
-> **You:** Publish it.
+> **You:** Publish it now.
 >
 > **Agent:** PR 1 is open as a draft: `feature/ORD-4-cancel-order-design`. I stop here. The plan starts when the design is approved.
 
@@ -345,7 +237,7 @@ Before publishing, the agent:
 
 Mark the PR as ready (`gh pr ready <number>`, or the button on GitHub) and ask the approver to read it. They read one page with two diagrams, not the code. If they want a different approach, it costs a conversation, not a rewrite.
 
-From here on, PR 1 isn't touched any more.
+If they leave comments, switch to the design branch and say "this PR has comments, look at them". Until the design is approved, the document changes here, in PR 1. After the approval, PR 1 isn't touched any more.
 
 ### 3. Plan of PR 2
 
@@ -436,7 +328,7 @@ One line of code can still break other services. The same goes for database sche
 
 > **You:** An order with a discount higher than its total still costs €6.90. Find out why.
 
-`systematic-debugging` starts on its own: it reproduces the problem, looks for the root cause and tells you before it touches the code. The fix comes with a test that fails without it. If the bug is in a PR of the stack you are working on, the fix goes in that PR. Otherwise it gets a branch of type `bugfix`:
+The agent reproduces the problem, looks for the root cause and tells you before it changes the code. The fix comes with a test that fails without it. If the bug is in a PR of the stack you are working on, the fix goes in that PR. Otherwise it gets a branch of its own, and you choose the type:
 
 > **You:** Right, fix it. Branch `bugfix/ORD-8-discount-over-total`.
 
@@ -492,11 +384,11 @@ Switch to the branch of that PR with `gh stack checkout feature/ORD-4-mark-order
 
 > **You:** This PR has comments. Look at them.
 
-The agent checks each comment against the code before it applies it, and tells you if one is wrong. You decide what to change. If the PR has others on top, they have to be realigned with `gh stack rebase --no-trunk` and `gh stack push`: it asks first, because this rewrites the branches. PR 1 stays as it was approved.
+The agent checks each comment against the code before it applies it, and tells you if one is wrong. You decide what to change. If the PR has others on top, they have to be realigned with `gh stack rebase --no-trunk` and `gh stack push`: it asks first, because this rewrites the branches. PR 1 stays as it was approved. Replies on GitHub go out in your name, so it shows you the text before it posts them.
 
 ### Work that was interrupted
 
-You closed the terminal, or the PC restarted. Reopen the session with `claude --continue`, or open a new one on the branch of the plan and type:
+You closed the terminal, or the PC restarted. Reopen the session with `claude --continue`, or open a new one on the branch of the plan and type this, which also starts megapowers:
 
 > **You:** /start-plan resume the plan of feature/ORD-4-cancel-order
 
@@ -586,7 +478,9 @@ The document can be short: for a small change, a line or two for each point. If 
 - the diagrams;
 - the planned stack of PRs: which ones, and what each does. It is a forecast: if the split changes, the document isn't updated.
 
-Before publishing it, the agent closes every open decision and tells you the choices it made on its own that change behavior, such as a default value or what happens on an error.
+For a large design, a second agent reads the document before you do, as if it had to plan from it, and what it finds missing comes back to you as questions. If seeing something work would help you decide, the agent can also offer a quick trial, to be thrown away.
+
+Before publishing the document, the agent closes every open decision and tells you the choices it made on its own that change behavior, such as a default value or what happens on an error.
 
 **Documents are history.** Each card gets a new document and old ones aren't updated: they tell the decision made at that moment. To know how the system works today, read the code.
 
@@ -674,17 +568,103 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 - **Not versioned:** `.megapowers`, on your machine only. `plans` holds the plans; `pr` the descriptions of the PRs; `sdd` holds, for each plan, the decisions, the instructions to the subagents, the review reports and the test logs.
 - The decisions made during the work end up in the PR description. If you publish the PR yourself, the agent leaves the text ready in `.megapowers/pr`.
 - The agent never deletes these files. After the merge you can delete them all.
+- The agent throws away a branch only if you ask, after showing you what would be lost, and only when you type `discard`.
 - If somebody takes over your work, send them the plan: they can't find it in the repo.
 
 ### The most important one
 
 **You must be able to explain the PR.** If you can't, it isn't ready.
 
+## Other agents
+
+**The whole process is tested on Claude Code.** The other agents support megapowers in the same way: the skills are plain text files in the open [Agent Skills](https://agentskills.io) format, each agent loads the same ones, and none of them needs a feature that only Claude Code has. The table says what has been checked on each one.
+
+| Agent | How to install it | Checked |
+|---|---|---|
+| **Claude Code** | See [Install](#install) | The full process, from design to merge |
+| **GitHub Copilot CLI** | See [Install](#install) | It installs and finds the skills |
+| **Codex CLI** | `codex plugin marketplace add ngwes/megapowers`<br/>`codex plugin add megapowers@megapowers` | It installs and finds the skills |
+| **Gemini CLI** | Clone this repo, then `gemini skills install <clone>/plugin/skills` | It installs and finds the skills |
+| **OpenCode** | Copy the folders in `plugin/skills` to `~/.agents/skills`, or to `.agents/skills` in your repo | It finds the skills |
+| **Copilot in VS Code** | Install it with Copilot CLI: according to the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/agent-plugins), it finds those plugins by itself | Not checked |
+
+Any other agent that reads `SKILL.md` files should work too: copy the folders in `plugin/skills` to the place where it looks for skills.
+
+### What might not work
+
+| What | What happens | What to do |
+|---|---|---|
+| **Starting it** | Not every agent turns skills into `/` commands | Ask in words: "use megapowers", then say what you want |
+| **The question window** | Some agents don't have one | Nothing: the skills tell the agent to ask in the chat and wait |
+| **Questions skipped** | Some autonomous modes tell the model to decide without asking. The skills say that these questions must be asked anyway, but the model may not listen | Turn that mode off until the questions have been answered |
+| **Subagents** | Without them there is no review after each task, and the final review is done by the same agent that wrote the code, so it is weaker | Choose the single agent mode, and ask for the final review in a new session |
+| **A different model for each role** | Some agents use the same model for everything | Choose the model of the session with the hardest part in mind |
+| **Publishing the PRs** | Some agents run commands without network access, so `gh` fails | Allow the command when asked, or publish yourself with `gh stack submit` |
+| **Scripts** | The execution of a plan uses a few Bash scripts, with a single agent too | On Windows you need Git Bash |
+| **The repo's instructions** | Some agents don't read `AGENTS.md`: Gemini CLI, for example, looks for `GEMINI.md` | Put the same text in the file your agent reads |
+| **Superpowers on the same machine** | Only Claude Code and Copilot CLI read the file described [below](#using-it-together-with-superpowers). If you copied the skills by hand, two skills can also end up with the same name | Turn superpowers off with the command of your agent |
+
+The **model** matters more than the agent: small, fast models follow the rules less, whichever tool they run in.
+
+Before you use one of these agents for real, run [test 1](test-env/README.md#test-1-decisions-and-changes-nobody-asked-for) with it: it shows most of the problems above.
+
+## Why a fork
+
+Megapowers is a fork of [superpowers](https://github.com/obra/superpowers) by Jesse Vincent, and its name is a nod to it. Superpowers gives an agent the habits of a good engineer: think before building, write the test first, look for the root cause, have the work reviewed. Megapowers keeps those habits and builds a **team** process on top of them.
+
+Superpowers works well for one developer who hands a job to an agent and looks at the result. In a team, the choices must be seen, and approved, by people who weren't in that conversation. On that point the two processes pull in opposite directions.
+
+| | superpowers 7.1.0 | megapowers |
+|---|---|---|
+| **Who starts it** | The agent, on its own, whenever a skill might apply | The developer, with a command or in words. Then the developer starts each phase |
+| **After the design** | You approve it in the chat and the agent goes on to the plan | It becomes a PR of its own. No code until the approver of the repo has agreed |
+| **A doubt during the work** | The agent decides, writes down its choice and goes on: "Rulings, not stalls" | The agent asks the developer. To avoid interruptions, the questions are collected before it starts |
+| **Reviews by the agent** | Part of the process | Optional: the developer chooses none, light or full, and what to fix |
+| **The result** | A local merge or one PR | A stack of small PRs, merged together |
+| **Decisions made during the work** | Listed in the final message of the session | In the PR description, and in an ADR when they are architectural |
+
+Neither is wrong. Letting the agent decide is faster when one person answers for everything. When others have to review the work, it means that they discover the technical choices while reading the code, when changing them is expensive.
+
+**Why not just add these rules on top of superpowers?** With the rules in `AGENTS.md` and the original skills installed, the agent receives two sets of instructions that contradict each other: "stop and wait for the approval" and "go on to the plan". Which one it follows can change from one session to the next. The rules have to be inside the skills, at the point where the agent needs them.
+
+**Why not depend on it?** An update of superpowers could change the process without warning. With a fork that can't happen. The price is that its improvements don't arrive on their own.
+
+The two can stay installed on the same machine: see the next section.
+
+## Using it together with superpowers
+
+You can keep both installed, and superpowers can be somebody's [other way of working](#working-another-way) in the same repo. But megapowers waits until you start it, while superpowers tells the agent to use its skills on its own, before any answer. With both turned on, the agent can follow superpowers even after you have started megapowers.
+
+So whoever uses megapowers in a repo should turn superpowers off there, **for themselves**. Everywhere else it keeps working as before.
+
+**1. Find the id of your superpowers.** It ends with the marketplace it was installed from:
+
+```bash
+claude plugin list     # or: copilot plugin list
+```
+
+**2. Turn it off in the repo.** Add these lines to `.claude/settings.local.json`, in the root of the repo. Create the file if it doesn't exist:
+
+```json
+{
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false,
+    "superpowers@superpowers-marketplace": false
+  }
+}
+```
+
+These are the two most common ids: if yours is different, add it. An id that isn't installed does no harm. The file is only yours, so don't commit it. If nobody in the team uses superpowers in this repo, put the lines in `.claude/settings.json` and commit that one.
+
+**3. Check.** Run the command of step 1 again inside the repo: superpowers must be shown as `disabled`. Copilot CLI reads the file only after you have trusted the folder, which it asks the first time you open it.
+
+To turn superpowers on again, remove the lines. Don't use `copilot plugin disable` for this: it turns the plugin off in every repo.
+
 ## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| The agent doesn't follow the process | Megapowers isn't active in this session: type `/megapowers`. It has to be started again in every new session |
+| The agent doesn't follow the process | Megapowers isn't active in this session: type `/megapowers`. It has to be started again in every new session, and since version 1.0.0 it never starts on its own |
 | It is active, but the agent designs or codes without asking anything | Ask for the design explicitly, or type `/brainstorming` or `/start-plan`. Check that superpowers is [turned off in this repo](#using-it-together-with-superpowers). Small, fast models follow the rules less: change it with `/model` |
 | The agent uses megapowers and you don't want it | Say "go on without megapowers" |
 | `/brainstorming` starts the skill of another plugin | Use the full name: `/megapowers:brainstorming` |
@@ -716,54 +696,36 @@ To try it without touching your own repos, use the same [test environment](test-
 
 You can [open an issue](https://github.com/ngwes/megapowers/issues) to propose a new feature or a change. Say what happens today, what you would like instead and why. A proposal can be declined, even a good one, if it doesn't fit the direction of the project.
 
-If you need something that won't be added here, make your own fork: the MIT license allows it, and the next section explains how to look after it.
+If you need something that won't be added here, make your own fork: the MIT license allows it, and the next section explains how to manage it.
 
 ## Maintaining your own fork
 
-This section is for those who want to change megapowers for themselves and manage it on their own. This repo is maintained in the same way.
+This section is for those who want to change megapowers for themselves. This repo is maintained in the same way.
 
 **Before you start**
 
 - Replace `ngwes/megapowers` with your repo in `package.json` and `plugin/.claude-plugin/plugin.json`. Don't skip `package.json`: the automatic release uses that address to know where to publish.
 - GitHub keeps Actions turned off in a new fork: turn them on in the **Actions** tab.
-- Check that your fork has the tag of the current version, such as `v0.1.0`. Without any tag, the automatic numbering starts from 1.0.0.
+- Check that your fork has the tag of the current version, such as `v1.0.0`. Without any tag, the automatic numbering starts again from 1.0.0.
+- Run `npm install` once after cloning: it turns on the check of the commit messages.
 - Keep the `LICENSE` file: the MIT license requires it.
 
 **For each change**
 
 1. Change the skill in `plugin/skills`. If you change a rule, change [this README](#the-rules-in-detail) too.
 2. Rebuild the test container and [repeat the tests](test-env/README.md) that concern the change.
-3. Commit with a message that says what kind of change it is (see below) and bring it to `main`. The rest is automatic.
+3. Commit with a message that says what kind of change it is and bring it to `main`. The rest is automatic.
 
-### Versions
-
-The version is raised by [semantic-release](https://semantic-release.gitbook.io) at every push to `main`, from the commit messages. Never change it by hand. The messages follow [Conventional Commits](https://www.conventionalcommits.org):
+**Versions.** [Semantic-release](https://semantic-release.gitbook.io) raises the version at every push to `main`, from the commit messages, which follow [Conventional Commits](https://www.conventionalcommits.org). Never change it by hand.
 
 | The message starts with | Use it for | New version |
 |---|---|---|
-| `fix:` | A rule that wasn't followed or was unclear | 0.1.0 → 0.1.1 |
-| `feat:` | A new rule, a new skill, a new behavior | 0.1.0 → 0.2.0 |
+| `fix:` | A rule that wasn't followed or was unclear | 1.0.0 → 1.0.1 |
+| `feat:` | A new rule, a new skill, a new behavior | 1.0.0 → 1.1.0 |
+| `feat!:` | Whoever uses it has to change something, such as a command with a new name | 1.0.0 → 2.0.0 |
 | `docs:`, `test:`, `ci:`, `chore:` | README, tests, tooling: whoever installed the plugin sees no difference | None |
-| `feat!:` | Whoever uses it has to change something, such as a command with a new name | 0.1.0 → 1.0.0 |
 
-For each new version, a GitHub Action updates `plugin/.claude-plugin/plugin.json` and the [changelog](CHANGELOG.md), and creates the tag and the release on GitHub. An update reaches whoever has installed the plugin only when the version changes, so a change to a skill must be a `fix:` or a `feat:`.
-
-The action adds a commit to `main`: run `git pull` before you go on working.
-
-Run `npm install` once after cloning: it turns on the check of the commit messages.
-
-**Taking something from superpowers.** Nothing arrives on its own. Every two or three months, read its release notes from 7.1.0 onwards and copy only what is useful.
-
-What changed from superpowers 7.1.0:
-
-- removed the automatic start, the visual companion and the skills `using-superpowers`, `dispatching-parallel-agents`, `diagnosing-superpowers`, `writing-skills`;
-- added `start-plan`;
-- rewrote `requesting-code-review` and `finishing-a-development-branch`;
-- adapted `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`;
-- added a stop before the fix to `systematic-debugging`, and how to handle the comments on a stacked PR to `receiving-code-review`;
-- added to `test-driven-development` a check on the document and on the branch before the first test;
-- removed the flowcharts, which repeated the text;
-- in the others, almost only names and paths.
+An update reaches whoever has installed the plugin only when the version changes, so a change to a skill must be a `fix:` or a `feat:`. For each new version, a GitHub Action updates `plugin/.claude-plugin/plugin.json` and the [changelog](CHANGELOG.md), and creates the tag and the release. It adds a commit to `main`: run `git pull` before you go on working.
 
 ## Credits and license
 
