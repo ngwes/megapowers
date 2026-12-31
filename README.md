@@ -7,8 +7,8 @@ The idea fits in five lines:
 - **Design first.** The technical choices are discussed and approved before the code exists.
 - **Small stacked PRs.** The reviewer reads small PRs and already knows the design behind them.
 - **The developer decides.** The agent asks before it chooses anything that matters, then works alone until the end.
-- **Same process for everybody**, including people who have never worked with an agent.
-- **Plain words are enough.** There are commands, but [you don't have to use them](#you-dont-have-to-type-the-commands).
+- **It is a choice.** Each developer decides whether to use it. Whoever works in [another way](#working-another-way) follows one rule only: a PR with the design first, then the code in stacked PRs.
+- **One command, then plain words.** You start it with `/megapowers`. After that you just [say what you want](#one-command-then-plain-words).
 
 **Contents:** [The name](#the-name) · [Why a fork](#why-a-fork) · [How it works](#how-it-works) · [What it is made of](#what-it-is-made-of) · [Install](#install) · [Other agents](#other-agents) · [Together with superpowers](#using-it-together-with-superpowers) · [Quick start](#quick-start) · [End-to-end example](#end-to-end-example) · [Other use cases](#other-use-cases) · [Choices you will be asked to make](#choices-you-will-be-asked-to-make) · [The rules in detail](#the-rules-in-detail) · [Troubleshooting](#troubleshooting) · [What is tested](#what-is-tested) · [Contributing](#contributing) · [Maintaining your own fork](#maintaining-your-own-fork) · [Credits and license](#credits-and-license)
 
@@ -22,7 +22,7 @@ Superpowers works well for one developer who hands a job to an agent and looks a
 
 | | superpowers 7.1.0 | megapowers |
 |---|---|---|
-| **Who starts a phase** | The agent, on its own, whenever a skill might apply | The developer |
+| **Who starts it** | The agent, on its own, whenever a skill might apply | The developer, with a command. Then the developer starts each phase |
 | **After the design** | You approve it in the chat and the agent goes on to the plan | It becomes a PR of its own. No code until the approver of the repo has agreed |
 | **A doubt during the work** | The agent decides, writes down its choice and goes on: "Rulings, not stalls" | The agent asks the developer. To avoid interruptions, the questions are collected before it starts |
 | **Reviews by the agent** | Part of the process | Optional: the developer chooses none, light or full, and what to fix |
@@ -43,7 +43,8 @@ The two can stay installed on the same machine: see [Using it together with supe
 
 ```mermaid
 flowchart LR
-  R[Card or spoken request] --> D["/brainstorming<br/>design document"]
+  G["/megapowers"] --> R[Card or spoken request]
+  R --> D["/brainstorming<br/>design document"]
   D --> P1["PR 1: design only"]
   P1 --> A{Approved?}
   A -- no --> D
@@ -56,6 +57,7 @@ flowchart LR
 
 | Phase | You say | How it ends |
 |---|---|---|
+| Start | `/megapowers`, or "use megapowers" | The process is active in this session. The agent tells you where the work is and what you can do next |
 | Design | "Let's design this" or `/brainstorming`, with a card or a description | A document in `docs/design`, published as PR 1. Then the agent **stops** until the design is approved |
 | Plan | "The design is approved, let's go on" or `/writing-plans` | The plan of **one** PR, in `.megapowers/plans`, not versioned. Then the agent stops |
 | Execution | "Run the plan" or `/start-plan` | One round of questions, then code and tests to the end, an optional review, an ADR if needed, and the PR |
@@ -64,9 +66,15 @@ Plan and execution repeat for each PR of the stack. When every PR is approved, t
 
 A trivial change doesn't need any of this: see [A trivial change](#a-trivial-change).
 
-### You don't have to type the commands
+### One command, then plain words
 
-The commands are a shortcut. You can ask in your own words, in your own language, and the agent loads the right skill:
+The agent never starts megapowers on its own. Until you do, it works as if the plugin weren't there. There are three ways to start it:
+
+- type `/megapowers`, alone or followed by what you want: `/megapowers do docs/card/ORD-1.md`;
+- say it in words: "use megapowers for this card";
+- type the command of a phase, such as `/brainstorming` or `/start-plan`.
+
+From then on, and until the session ends, you can ask in your own words and in your own language. The agent loads the right skill:
 
 | Phase | For example |
 |---|---|
@@ -76,13 +84,42 @@ The commands are a shortcut. You can ask in your own words, in your own language
 
 When a phase is finished you can also just say "let's go on": the agent should understand from the conversation which phase comes next. If it doesn't, name the phase.
 
-**Be explicit about the design.** The agent never starts one on its own. If you only describe a feature ("we need to let customers cancel an order") or say "do this card", it checks whether the change is [trivial](#when-a-design-is-needed): if it isn't, it asks you whether to start the design. To skip that question, say that you want a design or type `/brainstorming`.
+To stop, say so: "go on without megapowers". **A new session starts without it**, so start it again when you come back to the work. If the branch has a megapowers plan, and the repo has the [working rules](#prepare-each-repo) in its `AGENTS.md`, the agent asks you whether to resume it.
+
+**Be explicit about the design.** Even when megapowers is active, the agent never starts one on its own. If you only describe a feature ("we need to let customers cancel an order") or say "do this card", it checks whether the change is [trivial](#when-a-design-is-needed): if it isn't, it asks you whether to start the design. To skip that question, say that you want a design or type `/brainstorming`.
+
+### Working another way
+
+Megapowers isn't mandatory. A developer can use another tool, prompt the agent in their own way or write the code by hand. What must not change is **what the reviewers receive**:
+
+1. a first PR with only the design, unless the change is [trivial](#when-a-design-is-needed);
+2. the code in the next PRs, stacked on it.
+
+The rule is in the text you add to the `AGENTS.md` of [each repo](#prepare-each-repo), so every agent follows it, with or without megapowers. The design can be short, but it says at least what is asked, the approach chosen and why, the contracts that change and the PRs that will follow.
+
+For example, without starting megapowers:
+
+> **You:** Do docs/card/ORD-4.md.
+>
+> **Agent:** This changes an event read by other services, so the first PR must contain only the design. Shall I write it now, or do you prepare it?
+>
+> **You:** Write it, half a page.
+
+Then the code goes in the next PR. There is no plan to approve, no mode to choose and no review to accept or refuse: you lead the work as you like.
+
+An agent reads `AGENTS.md`, a person can forget it. The last check is the reviewer's: no code without its design below.
 
 ## What it is made of
 
-Twelve skills. A skill is a text file with instructions that the agent loads when it needs them.
+Thirteen skills. A skill is a text file with instructions that the agent loads when it needs them.
 
-**You start these three**, in your own words or with the command of the same name, such as `/brainstorming`:
+**This one starts the process:**
+
+| Skill | What it does |
+|---|---|
+| `megapowers` | Makes the process active in the session. The other skills stay still until then |
+
+**Then you start these three**, in your own words or with the command of the same name, such as `/brainstorming`:
 
 | Skill | What it does |
 |---|---|
@@ -155,7 +192,7 @@ copilot plugin update megapowers@megapowers
 ### Prepare each repo
 
 1. Add `.megapowers/` to its `.gitignore`. The agent keeps its plans and working notes in that folder: they are useful only while you work, and in a PR they would be extra files for the reviewer to read. The decisions worth keeping are already in the design document, in the ADRs and in the PR description. The agent also hides the folder from git by itself when it writes the first plan, so this line is a safety net in case it forgets.
-2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It isn't required, but it makes the rules hold also when a request doesn't start any skill, such as a change to a configuration file.
+2. Add the text in [`docs/agent-instructions.md`](docs/agent-instructions.md) to its `AGENTS.md`. It holds the rule for everybody: the design first, then the code in stacked PRs. Without it, only those who start megapowers follow it.
 3. If your branches use types other than `feature`, `bugfix` and `hotfix`, list them in `AGENTS.md` or `CLAUDE.md`. The agent then offers yours instead of the standard ones:
 
    ```markdown
@@ -163,7 +200,7 @@ copilot plugin update megapowers@megapowers
    ```
 
    If you copied the text of step 2, change the types in its line about branches too.
-4. If someone in the team uses superpowers, [turn it off in this repo](#using-it-together-with-superpowers).
+4. If you also use superpowers, see [how to keep both](#using-it-together-with-superpowers).
 
 ## Other agents
 
@@ -184,7 +221,7 @@ Any other agent that reads `SKILL.md` files should work too: copy the folders in
 
 | What | What happens | What to do |
 |---|---|---|
-| **Starting a phase** | Not every agent turns skills into `/` commands | Ask in words: "use the brainstorming skill of megapowers on this card" |
+| **Starting it** | Not every agent turns skills into `/` commands | Ask in words: "use megapowers", then say what you want |
 | **The question window** | Some agents don't have one | Nothing: the skills tell the agent to ask in the chat and wait |
 | **Questions skipped** | Some autonomous modes tell the model to decide without asking. The skills say that these questions must be asked anyway, but the model may not listen | Turn that mode off until the questions have been answered |
 | **Subagents** | Without them there is no review after each task, and the final review is done by the same agent that wrote the code, so it is weaker | Choose the single agent mode, and ask for the final review in a new session |
@@ -200,9 +237,9 @@ If you use one of these agents, run [test 1](test-env/README.md#test-1-decisions
 
 ## Using it together with superpowers
 
-You can keep both installed. Turn superpowers off **only in the repos where you use megapowers**: everywhere else it keeps working as before.
+You can keep both installed, and superpowers can be somebody's [other way of working](#working-another-way) in the same repo. But whoever uses megapowers in a repo should turn superpowers off there **for themselves**: everywhere else it keeps working as before.
 
-**Why it is needed.** Skills with the same name are not the problem: both tools tell them apart by the name of the plugin, as in `megapowers:brainstorming` and `superpowers:brainstorming`. The problem is that superpowers tells the agent to start its skills on its own, before any answer, while here you start each phase. With both turned on in the same repo, the agent can follow the wrong process.
+**Why it is needed.** Skills with the same name are not the problem: both tools tell them apart by the name of the plugin, as in `megapowers:brainstorming` and `superpowers:brainstorming`. The problem is that superpowers tells the agent to start its skills on its own, before any answer. With both turned on, the agent can follow superpowers also after you have started megapowers.
 
 **1. Find the id of your superpowers.** It ends with the marketplace it was installed from:
 
@@ -210,7 +247,7 @@ You can keep both installed. Turn superpowers off **only in the repos where you 
 claude plugin list     # or: copilot plugin list
 ```
 
-**2. Turn it off in the repo.** Create `.claude/settings.json` in the root of the repo, or add these lines to it if it exists. Claude Code and Copilot CLI both read this file:
+**2. Turn it off in the repo.** Create `.claude/settings.local.json` in the root of the repo, or add these lines to it if it exists:
 
 ```json
 {
@@ -226,15 +263,15 @@ These are the two most common ids. If yours is different, add it. An id that isn
 With Claude Code you can also let a command write the file. Run it from the root of the repo:
 
 ```bash
-claude plugin disable superpowers@claude-plugins-official --scope project
+claude plugin disable superpowers@claude-plugins-official --scope local
 ```
 
 **3. Choose who it applies to.**
 
 | You want it for | File | Commit it? |
 |---|---|---|
-| The whole team | `.claude/settings.json` | Yes |
 | Only yourself | `.claude/settings.local.json` | No |
+| The whole team, if nobody uses superpowers in this repo | `.claude/settings.json` | Yes |
 
 **4. Check.** Open a new session, or run the command of step 1 again inside the repo: superpowers must be shown as `disabled`. Copilot CLI reads the file only after you have trusted the folder, which it asks the first time you open it.
 
@@ -245,15 +282,16 @@ Don't use `copilot plugin disable` for this: it turns the plugin off in every re
 ## Quick start
 
 1. Open the agent in your repo, on an up-to-date `main`.
-2. Say that you want to design something, and give the path of a card or describe what you need, in your own language: "let's design docs/card/ORD-1.md". The command is `/brainstorming`.
-3. Answer the questions. When the document is ready, let the agent publish PR 1 and have it approved.
-4. Say "the design is approved, let's go on". The agent writes the plan of the next PR.
-5. Say "run the plan", answer the questions, and let it work until it calls you. The command is `/start-plan`.
-6. Repeat 4 and 5 for each PR, then merge the stack.
+2. Type `/megapowers`: the process is active until you close the session.
+3. Say that you want to design something, and give the path of a card or describe what you need, in your own language: "let's design docs/card/ORD-1.md". The command is `/brainstorming`.
+4. Answer the questions. When the document is ready, let the agent publish PR 1 and have it approved.
+5. Say "the design is approved, let's go on". The agent writes the plan of the next PR.
+6. Say "run the plan", answer the questions, and let it work until it calls you. The command is `/start-plan`.
+7. Repeat 5 and 6 for each PR, then merge the stack.
 
 ## End-to-end example
 
-This is the condensed version of a full test run on the [sample repo](test-env/sample-repo/main): a small order service that publishes an `OrderCreated` event read by billing and warehouse. The agent's messages are shortened. Where you see a command, plain words work too.
+This is the condensed version of a full test run on the [sample repo](test-env/sample-repo/main): a small order service that publishes an `OrderCreated` event read by billing and warehouse. The agent's messages are shortened. It starts with `/brainstorming`, which also makes megapowers active.
 
 Here **PR 1, PR 2 and PR 3** are the positions in the stack. On GitHub each PR has its own number, which will be different for you: `gh stack view` shows them.
 
@@ -369,6 +407,8 @@ Choose the whole stack and **squash**: `main` receives one commit per PR. If one
 What remains in the repo: the code, its tests, one design document and two ADRs.
 
 ## Other use cases
+
+In all these examples megapowers is already active in the session: you started it with `/megapowers`, or with the command you see. If it isn't, the agent works [without it](#working-another-way).
 
 ### From a written card
 
@@ -644,7 +684,9 @@ It is managed by GitHub and by the `gh stack` extension. There is one plan for e
 
 | What you see | What to do |
 |---|---|
-| The agent designs or codes without asking anything | Ask for the design explicitly, or type `/brainstorming` or `/start-plan`. Check that superpowers is [turned off in this repo](#using-it-together-with-superpowers). Small, fast models follow the rules less: change it with `/model` |
+| The agent doesn't follow the process | Megapowers isn't active in this session: type `/megapowers`. It has to be started again in every new session |
+| It is active, but the agent designs or codes without asking anything | Ask for the design explicitly, or type `/brainstorming` or `/start-plan`. Check that superpowers is [turned off in this repo](#using-it-together-with-superpowers). Small, fast models follow the rules less: change it with `/model` |
+| The agent uses megapowers and you don't want it | Say "go on without megapowers" |
 | `/brainstorming` starts the skill of another plugin | Use the full name: `/megapowers:brainstorming` |
 | "`gh stack` is missing" | `gh extension install github/gh-stack` |
 | The agent can't publish | `gh auth status`: log in with `gh auth login` |
@@ -659,6 +701,7 @@ Megapowers is tested on a [sample repo](test-env/sample-repo/main), a small .NET
 | Area | What the tests cover |
 |---|---|
 | **The process** | From the design to the merge of the stack on GitHub, starting from a card or from a spoken request. Plans run by a single agent and with subagents |
+| **The start** | The skills stay still until the developer starts megapowers, also when a message uses the same words. Without it, the agent still puts the design in the first PR and the code in stacked PRs |
 | **Direct requests** | Small changes, bugs, reviews, comments on a PR, additions to a published PR, interrupted work |
 | **Different repos** | Own branch types, a default branch that isn't `main`, no `gh stack`, a conflict with `main`, a design that spans two repos |
 | **Agents** | The whole process on Claude Code. For the others, see [what has been checked](#other-agents) |
